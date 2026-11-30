@@ -161,6 +161,12 @@ h2.sec{font-size:15px;color:var(--mute);margin:24px 0 8px;text-align:center;font
 .typing{color:var(--mute);font-style:italic;font-size:15px}
 .sendrow{display:flex;gap:8px;position:sticky;bottom:72px;background:var(--bg);padding:8px 0}
 .sendrow .btn{width:auto;flex:none}
+.qbig.kj{font-size:clamp(64px,22vw,110px);line-height:1.1}
+.lkj{text-align:center;font-size:22px;color:var(--mute);margin:0}
+.micw,.playw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0}
+.mic,.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--btn);color:#fff;box-shadow:0 6px 0 var(--btnd);cursor:pointer;display:grid;place-items:center}
+.mic svg,.play svg{width:46px;height:46px}
+.mic.on{background:var(--red);box-shadow:0 6px 0 var(--redd)}
 .chip.tg{border:0;cursor:pointer;color:var(--mute)}
 .chip.tg[aria-pressed=true]{color:var(--ink)}
 </style>
@@ -347,7 +353,7 @@ w:["おとな|adulte|m|x","こども|enfant|m|x"],
 p:["おとな にまい ください|Deux billets adulte, s'il vous plaît."]},
 {d:74,t:"Faire des projets",tp:["with","lets"],
 tip:"と = « avec » : ともだち と いきます. 〜ましょう = « faisons… ! » : いきましょう = « allons-y ! ».",
-w:["ともだち|ami|m|x"],
+w:["ともだち|ami|m|person"],
 p:["いっしょ に いきません か|Tu veux venir avec moi ?"]},
 {d:76,t:"Petite conversation",
 tip:"Des phrases pour discuter avec quelqu'un que tu rencontres. Va aussi essayer l'onglet Dialogue !",
@@ -449,7 +455,7 @@ w:["うれしい|content|x","かなしい|triste|x","たのしい|amusant|x","�
 p:["とても うれしい です|Je suis très content(e).","ちょっと つかれました|Je suis un peu fatigué(e).","ねむい|J'ai sommeil !"]},
 {d:242,t:"Travail et études",
 tip:"Pour parler de ce que tu fais dans la vie.",
-w:["かいしゃ|entreprise|f|place","かいしゃいん|employé de bureau|m|x","せんせい|professeur|m|x","がっこう|école|f|place","しけん|examen|m|x"],
+w:["かいしゃ|entreprise|f|place","かいしゃいん|employé de bureau|m|x","せんせい|professeur|m|person","がっこう|école|f|place","しけん|examen|m|x"],
 p:["しごと は なん です か|Tu fais quoi comme travail ?","かいしゃいん です|Je suis employé(e) de bureau."]},
 {d:248,t:"Les loisirs",
 tip:"〜の が すき です = « j'aime (faire) 〜 ».",
@@ -489,6 +495,396 @@ const NAMES=[["マリー","Marie"],["トマ","Thomas"],["サラ","Sarah"],["ル�
 /* [pays, nationalité, « je viens de… », langue, langue en français] */
 const COUNTRIES=[["フランス","français(e)","de France","フランスご","français"],["アメリカ","américain(e)","des États-Unis","えいご","anglais"],["イギリス","britannique","du Royaume-Uni","えいご","anglais"],["ドイツ","allemand(e)","d'Allemagne","ドイツご","allemand"],["イタリア","italien(ne)","d'Italie","イタリアご","italien"],["スペイン","espagnol(e)","d'Espagne","スペインご","espagnol"],["カナダ","canadien(ne)","du Canada","えいご","anglais"],["ベルギー","belge","de Belgique","フランスご","français"],["スイス","suisse","de Suisse","ドイツご","allemand"],["ブラジル","brésilien(ne)","du Brésil","ポルトガルご","portugais"],["かんこく","coréen(ne)","de Corée","かんこくご","coréen"],["ちゅうごく","chinois(e)","de Chine","ちゅうごくご","chinois"]];
 const PRICES=[100,150,200,300,350,480,500,600,780,800,980,1000,1200,1500,2000,2500,3000,4800,5000,8000,10000,12000];
+
+/* ================= VOCABULAIRE SUPPLÉMENTAIRE =================
+   Thèmes répartis automatiquement sur les jours [from, to].
+   Mot : "kana|kanji|français|genre|tags|options"  (genre x = pas un nom pour le générateur) */
+const VOCAB2=[
+{t:"Nourriture",from:15,to:45,w:[
+"ぎゅうにく|牛肉|bœuf|m|food|mass","ぶたにく|豚肉|porc|m|food|mass","くだもの|果物|fruits|mp|food","りんご||pomme|f|food","みかん||mandarine|f|food",
+"いちご||fraises|fp|food","バナナ||banane|f|food","ぶどう||raisin|m|food|mass","もも|桃|pêche (fruit)|f|food","すいか||pastèque|f|food",
+"トマト||tomate|f|food","じゃがいも||pomme de terre|f|food|pl=pommes de terre","にんじん||carotte|f|food","たまねぎ||oignon|m|food","とうふ|豆腐|tofu|m|food|mass",
+"なっとう|納豆|natto|m|food|mass","おにぎり||onigiri|m|food|pl=onigiris","べんとう|弁当|bento|m|food|pl=bentos","すきやき||sukiyaki|m|food|mass","おこのみやき||okonomiyaki|m|food|pl=okonomiyakis",
+"たこやき||takoyakis|mp|food","ぎょうざ||gyozas|mp|food","さしみ|刺身|sashimis|mp|food","まぐろ||thon|m|food|mass","えび||crevettes|fp|food",
+"しお|塩|sel|m|food|mass","さとう|砂糖|sucre|m|food|mass","しょうゆ|醤油|sauce soja|f|food|mass","バター||beurre|m|food|mass","ヨーグルト||yaourt|m|food",
+"チョコレート||chocolat|m|food|mass","クッキー||biscuits|mp|food","こおり|氷|glaçons|mp|x","おゆ|お湯|eau chaude|f|drink|mass","にほんしゅ|日本酒|saké|m|drink|mass",
+"ウイスキー||whisky|m|drink|mass","まっちゃ|抹茶|thé matcha|m|drink|mass","あさごはん|朝ご飯|petit-déjeuner|m|x","ひるごはん|昼ご飯|déjeuner|m|x","ばんごはん|晩ご飯|dîner|m|x"]},
+{t:"Au restaurant et en magasin",from:25,to:60,w:[
+"スプーン||cuillère|f|item,buy","ナイフ||couteau|m|item,buy|pl=couteaux","さら|皿|assiette|f|item,wash","コップ||verre|m|item,wash","ちゃわん|茶碗|bol|m|item,wash",
+"ちゅうもん|注文|commande|f|x","ていしょく|定食|menu du jour|m|food","みせいん|店員|vendeur|m|person","レシート||ticket de caisse|m|item","おつり||monnaie (rendue)|f|x",
+"げんきん|現金|espèces|fp|x","ねだん|値段|prix|m|x","むりょう|無料|gratuit|x","セール||soldes|fp|x","おきゃくさん|お客さん|client|m|person",
+"ふく|服|vêtements|mp|item,buy,wash","くつ|靴|chaussures|fp|item,buy","ぼうし|帽子|chapeau|m|item,buy|pl=chapeaux","めがね|眼鏡|lunettes|fp|item,buy","さいふ|財布|portefeuille|m|item,buy",
+"かがみ|鏡|miroir|m|item","でんち|電池|piles|fp|item,buy","じゅうでんき|充電器|chargeur|m|item,buy","レジ||caisse|f|spot","しょうてんがい|商店街|rue commerçante|f|place"]},
+{t:"La ville et les transports",from:38,to:88,w:[
+"みち|道|rue|f|x","しんごう|信号|feu (de circulation)|m|x","こうさてん|交差点|carrefour|m|spot","かど|角|coin de la rue|m|spot","ビル||immeuble|m|spot",
+"まち|町|ville|f|x","えきいん|駅員|employé de gare|m|person","かいさつ|改札|portillon|m|spot","ホーム||quai|m|spot","じこくひょう|時刻表|horaires|mp|read",
+"していせき|指定席|place réservée|f|x","じゆうせき|自由席|place libre|f|x","とっきゅう|特急|express|m|transport,line","のりかえ|乗り換え|correspondance|f|x","バスてい|バス停|arrêt de bus|m|place,stop",
+"ちゅうしゃじょう|駐車場|parking|m|place","じてんしゃ|自転車|vélo|m|transport,item","となり|隣|à côté|x","うしろ|後ろ|derrière|x","よこ|横|sur le côté|x",
+"むこう|向こう|de l'autre côté|x","きた|北|nord|x","みなみ|南|sud|x","ひがし|東|est|x","にし|西|ouest|x",
+"とうきょう|東京|Tokyo|m|place,stop|city","きょうと|京都|Kyoto|m|place,stop|city","おおさか|大阪|Osaka|m|place,stop|city","なら|奈良|Nara|m|place,stop|city","ひろしま|広島|Hiroshima|m|place,stop|city",
+"ほっかいどう|北海道|Hokkaido|m|place|city","おきなわ|沖縄|Okinawa|m|place|city","ふじさん|富士山|le mont Fuji|m|x","としょかん|図書館|bibliothèque|f|place","えいがかん|映画館|cinéma|m|place"]},
+{t:"L'hôtel et la maison",from:46,to:110,w:[
+"まくら|枕|oreiller|m|item","ふとん|布団|futon|m|item","シャワー||douche|f|x","せっけん|石鹸|savon|m|item,buy","はブラシ|歯ブラシ|brosse à dents|f|item,buy",
+"エアコン||clim|f|x","でんき|電気|lumière|f|x","ドア||porte|f|x","かいだん|階段|escalier|m|spot","エレベーター||ascenseur|m|spot",
+"いっかい|一階|rez-de-chaussée|m|spot","フロント||réception|f|spot","コインロッカー||consigne|f|spot","せんたく|洗濯|lessive|f|act|def","そうじ|掃除|ménage|m|act|def",
+"アパート||appartement|m|x","にわ|庭|jardin|m|x","げんかん|玄関|entrée (de maison)|f|x","テーブル||table|f|item"]},
+{t:"Les gens",from:90,to:135,w:[
+"おとうさん|お父さん|père (de quelqu'un)|m|person","おかあさん|お母さん|mère (de quelqu'un)|f|person","おにいさん|お兄さん|grand frère (de quelqu'un)|m|person","おねえさん|お姉さん|grande sœur (de quelqu'un)|f|person","りょうしん|両親|parents|mp|person",
+"おっと|夫|mon mari|m|x","つま|妻|ma femme|f|x","かれし|彼氏|petit ami|m|person","かのじょ|彼女|petite amie ; elle|f|person","あかちゃん|赤ちゃん|bébé|m|person",
+"おじいさん||grand-père|m|person","おばあさん||grand-mère|f|person","いとこ||cousin|m|person","しりあい|知り合い|connaissance|f|person","みんな||tout le monde|x",
+"だれ|誰|qui|x","かれ|彼|lui|x","ひとり|一人|seul|x","どうりょう|同僚|collègue|m|person","となりのひと|隣の人|voisin|m|person"]},
+{t:"Le temps et le calendrier",from:55,to:120,w:[
+"げつようび|月曜日|lundi|x","かようび|火曜日|mardi|x","すいようび|水曜日|mercredi|x","もくようび|木曜日|jeudi|x","きんようび|金曜日|vendredi|x",
+"どようび|土曜日|samedi|x","にちようび|日曜日|dimanche|x","こんしゅう|今週|cette semaine|x","らいしゅう|来週|la semaine prochaine|x","せんしゅう|先週|la semaine dernière|x",
+"ことし|今年|cette année|x","らいねん|来年|l'année prochaine|x","きょねん|去年|l'année dernière|x","こんげつ|今月|ce mois-ci|x","らいげつ|来月|le mois prochain|x",
+"けさ|今朝|ce matin|x","こんばん|今晩|ce soir|x","ゆうがた|夕方|fin d'après-midi|x","はる|春|printemps|x","ふゆ|冬|hiver|x",
+"いつも||toujours|x","ときどき|時々|parfois|x","よく||souvent|x","たまに||de temps en temps|x","ぜんぜん|全然|pas du tout|x",
+"もう||déjà|x","まだ||pas encore|x","すぐ||tout de suite|x","あとで|後で|plus tard|x","さっき||tout à l'heure|x"]},
+{t:"Les loisirs",from:120,to:175,w:[
+"ライブ||concert|m|x","カラオケ||karaoké|m|act|mass","しょうせつ|小説|roman|m|read","ざっし|雑誌|magazine|m|read","え|絵|dessin|m|x",
+"どくしょ|読書|lecture|f|x","さんぽ|散歩|promenade|f|x","ジョギング||jogging|m|act|mass","ヨガ||yoga|m|act|mass","テニス||tennis|m|act|mass",
+"やきゅう|野球|baseball|m|act|mass","すいえい|水泳|natation|f|act|mass","ギター||guitare|f|act|mass","ピアノ||piano|m|act|mass","ダンス||danse|f|act|mass",
+"キャンプ||camping|m|act|mass","つり|釣り|pêche|f|act|mass","ドラマ||série|f|media","ゲームセンター||salle d'arcade|f|place","どうぶつえん|動物園|zoo|m|place,stop"]},
+{t:"Travail et études",from:170,to:215,w:[
+"かいぎ|会議|réunion|f|x","メール||mail|m|write","パソコン||ordinateur|m|item,buy","けいたい|携帯|portable|m|item,buy","てがみ|手紙|lettre|f|write",
+"じゅぎょう|授業|cours|m|x","しゅくだい|宿題|devoirs|mp|act|def","きょうしつ|教室|salle de classe|f|spot","じしょ|辞書|dictionnaire|m|read,buy","えんぴつ|鉛筆|crayon|m|item,buy",
+"かみ|紙|papier|m|item,buy|mass","しつもん|質問|question|f|x","こたえ|答え|réponse|f|x","いみ|意味|sens|m|x","ことば|言葉|mot|m|x",
+"ぶんぽう|文法|grammaire|f|x","かんじ|漢字|kanji|mp|x","はつおん|発音|prononciation|f|x","れんしゅう|練習|entraînement|m|x","やすみ|休み|congé|m|x"]},
+{t:"Le corps et la santé",from:195,to:235,w:[
+"からだ|体|corps|m|x","のど|喉|gorge|f|x","せなか|背中|dos|m|x","かみのけ|髪の毛|cheveux|mp|x","ゆび|指|doigt|m|x",
+"けが|怪我|blessure|f|x","いしゃ|医者|médecin|m|person","かんごし|看護師|infirmier|m|person","くすりや|薬屋|pharmacie|f|place","びょうき|病気|maladie|f|x",
+"かぜ|風邪|rhume|m|x","きゅうきゅうしゃ|救急車|ambulance|f|x","ほけん|保険|assurance|f|x","マスク||masque|m|item,buy"]},
+{t:"La nature et les animaux",from:228,to:265,w:[
+"とり|鳥|oiseau|m|animal|pl=oiseaux","さる|猿|singe|m|animal","うま|馬|cheval|m|animal|pl=chevaux","うし|牛|vache|f|animal","ぶた|豚|cochon|m|animal",
+"くま|熊|ours|m|animal|pl=ours","しか|鹿|cerf|m|animal","うさぎ||lapin|m|animal","さくら|桜|cerisier|m|x","き|木|arbre|m|x",
+"しま|島|île|f|place","みずうみ|湖|lac|m|place,stop","たき|滝|cascade|f|place","おんせん|温泉|onsen (source chaude)|m|place,stop","つき|月|lune|f|x",
+"たいよう|太陽|soleil|m|x","ほし|星|étoile|f|x","いけ|池|étang|m|x","はなび|花火|feux d'artifice|mp|x","まつり|祭り|fête traditionnelle|f|x"]},
+{t:"Émotions et réactions",from:240,to:290,w:[
+"やさしい|優しい|gentil|x","つまらない||ennuyeux|x","うるさい||bruyant|x","かわいい||mignon|x",
+"かっこいい||stylé|x","すごい||génial|x","ひどい||horrible|x","さびしい|寂しい|se sentir seul|x","はずかしい|恥ずかしい|gêné|x",
+"しんぱい|心配|inquiétude|x","あんしん|安心|soulagement|x","だいすき|大好き|adorer|x","びっくり||surpris|x","たいへん|大変|dur, pénible|x"]}
+];
+/* Verbes supplémentaires : "dico|kanji|groupe|objets|infinitif|je|tu|participe|aux|jour" */
+const VERBS2=[
+"かく|書く|u|write|écrire|écris|écris|écrit|a|66","つくる|作る|u|food|préparer|prépare|prépares|préparé|a|72","まつ|待つ|u|person|attendre|attends|attends|attendu|a|78",
+"あらう|洗う|u|wash|laver|lave|laves|lavé|a|86","つかう|使う|u|item|utiliser|utilise|utilises|utilisé|a|94","わすれる|忘れる|ru|item|oublier|oublie|oublies|oublié|a|106","さがす|探す|u|item,place|chercher|cherche|cherches|cherché|a|112","おくる|送る|u|write|envoyer|envoie|envoies|envoyé|a|118",
+"うる|売る|u|food,buy|vendre|vends|vends|vendu|a|124","かりる|借りる|ru|read,buy|emprunter|emprunte|empruntes|emprunté|a|130","よぶ|呼ぶ|u|person|appeler|appelle|appelles|appelé|a|136"];
+/* Adjectifs supplémentaires : "kana|kanji|i/na|m|f|place|tags|jour" */
+const ADJS2=[
+"おもしろい|面白い|i|intéressant|intéressante|a|read,media|126","あまい|甘い|i|sucré|sucrée|a|food,drink|46","からい|辛い|i|épicé|épicée|a|food|47",
+"ひろい|広い|i|spacieux|spacieuse|a|place|108","せまい|狭い|i|étroit|étroite|a|place|109","おもい|重い|i|lourd|lourde|a|item|113","かるい|軽い|i|léger|légère|a|item|114",
+"ながい|長い|i|long|longue|a|item|115","むずかしい|難しい|i|difficile|difficile|a|read|189","やさしい|易しい|i|facile|facile|a|read|190","きたない|汚い|i|sale|sale|a|place,item|196"];
+/* Orthographe en kanji des mots déjà vus (affichage et reconnaissance vocale) */
+const KJ=Object.fromEntries(("えき駅 かお顔 すし寿司 かさ傘 いす椅子 あさ朝 とけい時計 ちかてつ地下鉄 そと外 した下 うえ上 いえ家 ねこ猫 いぬ犬 にく肉 なか中 なに何 なん何 ひと人 はし箸 ほん本 へや部屋 みず水 みせ店 まえ前 もの物 あめ雨 わたし私 やま山 よる夜 くるま車 えん円 ごはんご飯 でんしゃ電車 ぎんこう銀行 びょういん病院 がくせい学生 だいがく大学 きっぷ切符 しゃしん写真 きょう今日 りょかん旅館 おちゃお茶 ぎゅうにゅう牛乳 なまえ名前 しごと仕事 くに国 にほん日本 にほんご日本語 えいご英語 さかな魚 とりにく鶏肉 やさい野菜 たまご卵 みそしる味噌汁 やきとり焼き鳥 こうちゃ紅茶 おさけお酒 くうこう空港 こうえん公園 びじゅつかん美術館 おてらお寺 じんじゃ神社 ゆうびんきょく郵便局 ちず地図 かぎ鍵 にもつ荷物 ふくろ袋 おみやげお土産 いま今 あした明日 きのう昨日 まいにち毎日 しゅうまつ週末 えいが映画 おんがく音楽 しんぶん新聞 かいもの買い物 りょうり料理 てんき天気 ゆき雪 かぜ風 くすり薬 あたま頭 ねつ熱 おとな大人 こども子供 ともだち友達 かぞく家族 ちち父 はは母 あに兄 あね姉 おとうと弟 いもうと妹 じかん時間 かいしゃ会社 かいしゃいん会社員 せんせい先生 がっこう学校 しけん試験 うみ海 かわ川 もり森 はな花 そら空 て手 あし足 め目 みみ耳 くち口 こうばん交番 でぐち出口 いりぐち入口 しんかんせん新幹線 ひこうき飛行機 のりば乗り場 おかいけいお会計 よやく予約 なまえ名前 ください下さい おねがいお願い いっしょ一緒 ひとつ一つ ふたつ二つ みっつ三つ よっつ四つ いつつ五つ ひとり一人 ふたり二人 さんにん三人 よにん四人 ごにん五人 いちまい一枚 にまい二枚 さんまい三枚 よんまい四枚 ごまい五枚 どこ何処 こと事 ほう方 わかります分かります わかりません分かりません はなせます話せます きました来ました きます来ます かえります帰ります いちじ一時 にじ二時 さんじ三時 よじ四時 ごじ五時 ろくじ六時 しちじ七時 はちじ八時 くじ九時 じゅうじ十時 じゅういちじ十一時 じゅうにじ十二時 おもいます思います すき好き きらい嫌い いちばん一番 あります有ります").split(" ").map(s=>{const i=[...s].findIndex(c=>/[一-鿿]/.test(c));return[s.slice(0,i),s.slice(i)]}));
+/* Kanji : "kanji|sens|lectures|mot exemple|lecture|sens du mot" */
+const KANJI_SRC=`一|un|いち・ひと|一つ|ひとつ|un (objet)
+二|deux|に・ふた|二つ|ふたつ|deux (objets)
+三|trois|さん・み|三人|さんにん|trois personnes
+四|quatre|よん・し|四月|しがつ|avril
+五|cinq|ご・いつ|五分|ごふん|cinq minutes
+六|six|ろく・む|六時|ろくじ|six heures
+七|sept|なな・しち|七時|しちじ|sept heures
+八|huit|はち・や|八月|はちがつ|août
+九|neuf|きゅう・く|九時|くじ|neuf heures
+十|dix|じゅう・とお|十日|とおか|le dix du mois
+百|cent|ひゃく|三百|さんびゃく|trois cents
+千|mille|せん|千円|せんえん|mille yens
+万|dix mille|まん|一万円|いちまんえん|dix mille yens
+円|yen ; cercle|えん|百円|ひゃくえん|cent yens
+日|jour ; soleil|にち・ひ|日本|にほん|Japon
+月|lune ; mois|げつ・つき|月曜日|げつようび|lundi
+火|feu|か・ひ|火曜日|かようび|mardi
+水|eau|すい・みず|水|みず|eau
+木|arbre|もく・き|木曜日|もくようび|jeudi
+金|or ; argent|きん・かね|お金|おかね|argent
+土|terre|ど・つち|土曜日|どようび|samedi
+曜|jour de la semaine|よう|日曜日|にちようび|dimanche
+年|année|ねん・とし|今年|ことし|cette année
+時|heure|じ・とき|時間|じかん|temps, durée
+分|minute ; partager|ふん・わ|分かる|わかる|comprendre
+半|moitié|はん|三時半|さんじはん|trois heures et demie
+今|maintenant|いま・こん|今日|きょう|aujourd'hui
+人|personne|じん・ひと|日本人|にほんじん|Japonais (personne)
+男|homme|おとこ・だん|男の人|おとこのひと|un homme
+女|femme|おんな・じょ|女の人|おんなのひと|une femme
+子|enfant|こ|子供|こども|enfant
+父|père|ちち|お父さん|おとうさん|père
+母|mère|はは|お母さん|おかあさん|mère
+友|ami|とも|友達|ともだち|ami
+名|nom|な・めい|名前|なまえ|nom
+上|dessus|うえ・じょう|上|うえ|dessus
+下|dessous|した・か|下|した|dessous
+中|milieu ; dedans|なか・ちゅう|中国|ちゅうごく|Chine
+外|dehors|そと・がい|外国人|がいこくじん|étranger (personne)
+右|droite|みぎ|右|みぎ|droite
+左|gauche|ひだり|左|ひだり|gauche
+前|devant ; avant|まえ・ぜん|駅の前|えきのまえ|devant la gare
+後|après ; derrière|ご・うしろ|午後|ごご|l'après-midi
+午|midi|ご|午前|ごぜん|le matin (avant midi)
+北|nord|きた・ほく|北口|きたぐち|sortie nord
+南|sud|みなみ・なん|南口|みなみぐち|sortie sud
+東|est|ひがし・とう|東京|とうきょう|Tokyo
+西|ouest|にし・せい|西口|にしぐち|sortie ouest
+口|bouche ; ouverture|くち・こう|口|くち|bouche
+出|sortir|で・しゅつ|出口|でぐち|sortie
+入|entrer|い・はい|入口|いりぐち|entrée
+山|montagne|やま・さん|富士山|ふじさん|mont Fuji
+川|rivière|かわ|川|かわ|rivière
+田|rizière|た・だ|田中さん|たなかさん|M. Tanaka
+天|ciel|てん|天ぷら|てんぷら|tempura
+気|énergie ; esprit|き|天気|てんき|météo
+元|origine|げん・もと|元気|げんき|en forme
+雨|pluie|あめ|雨|あめ|pluie
+電|électricité|でん|電車|でんしゃ|train
+車|voiture|くるま・しゃ|車|くるま|voiture
+駅|gare|えき|駅|えき|gare
+道|chemin|みち・どう|道|みち|rue, chemin
+店|magasin|みせ・てん|店|みせ|magasin
+国|pays|くに・こく|外国|がいこく|l'étranger
+語|langue|ご|日本語|にほんご|japonais (langue)
+本|livre ; origine|ほん|本|ほん|livre
+学|étudier|がく|学生|がくせい|étudiant
+生|vie ; naître|せい・い|先生|せんせい|professeur
+先|avant|せん・さき|先週|せんしゅう|la semaine dernière
+校|école|こう|学校|がっこう|école
+会|rencontrer|かい・あ|会社|かいしゃ|entreprise
+社|société|しゃ|社長|しゃちょう|PDG
+食|manger|た・しょく|食べる|たべる|manger
+飲|boire|の・いん|飲む|のむ|boire
+見|voir|み・けん|見る|みる|regarder
+聞|écouter|き・ぶん|聞く|きく|écouter
+読|lire|よ・どく|読む|よむ|lire
+書|écrire|か・しょ|書く|かく|écrire
+話|parler|はな・わ|話す|はなす|parler
+言|dire|い・げん|言う|いう|dire
+行|aller|い・こう|行く|いく|aller
+来|venir|く・らい|来る|くる|venir
+帰|rentrer|かえ・き|帰る|かえる|rentrer
+休|se reposer|やす・きゅう|休み|やすみ|congé
+買|acheter|か・ばい|買う|かう|acheter
+大|grand|おお・だい|大きい|おおきい|grand
+小|petit|ちい・しょう|小さい|ちいさい|petit
+高|haut ; cher|たか・こう|高い|たかい|cher, haut
+安|bon marché|やす・あん|安い|やすい|bon marché
+新|nouveau|あたら・しん|新しい|あたらしい|neuf
+古|vieux|ふる・こ|古い|ふるい|vieux
+長|long|なが・ちょう|長い|ながい|long
+白|blanc|しろ・はく|白い|しろい|blanc
+赤|rouge|あか・せき|赤い|あかい|rouge
+青|bleu|あお・せい|青い|あおい|bleu
+黒|noir|くろ・こく|黒い|くろい|noir
+多|nombreux|おお・た|多い|おおい|nombreux
+少|peu|すく・すこ|少し|すこし|un peu
+何|quoi|なに・なん|何|なに|quoi
+毎|chaque|まい|毎日|まいにち|tous les jours
+週|semaine|しゅう|今週|こんしゅう|cette semaine
+花|fleur|はな・か|花|はな|fleur
+空|ciel ; vide|そら・くう|空港|くうこう|aéroport
+魚|poisson|さかな・ぎょ|魚|さかな|poisson
+肉|viande|にく|肉|にく|viande
+牛|vache|うし・ぎゅう|牛肉|ぎゅうにく|bœuf
+茶|thé|ちゃ|お茶|おちゃ|thé vert
+米|riz ; Amérique|こめ・べい|米|こめ|riz (cru)
+手|main|て・しゅ|手|て|main
+足|pied|あし・そく|足|あし|pied
+目|œil|め・もく|目|め|œil
+耳|oreille|みみ|耳|みみ|oreille
+体|corps|からだ・たい|体|からだ|corps
+頭|tête|あたま・とう|頭|あたま|tête
+顔|visage|かお・がん|顔|かお|visage
+心|cœur|こころ・しん|心配|しんぱい|inquiétude
+病|maladie|びょう|病気|びょうき|maladie
+院|institution|いん|病院|びょういん|hôpital
+医|médecine|い|医者|いしゃ|médecin
+薬|médicament|くすり・やく|薬|くすり|médicament
+痛|douleur|いた・つう|痛い|いたい|avoir mal
+熱|fièvre ; chaleur|ねつ・あつ|熱|ねつ|fièvre
+暑|chaud (temps)|あつ・しょ|暑い|あつい|il fait chaud
+寒|froid (temps)|さむ・かん|寒い|さむい|il fait froid
+冷|froid (objet)|つめ・れい|冷たい|つめたい|froid
+晴|beau temps|は・せい|晴れ|はれ|beau temps
+雪|neige|ゆき|雪|ゆき|neige
+風|vent|かぜ・ふう|風|かぜ|vent
+春|printemps|はる|春|はる|printemps
+夏|été|なつ|夏|なつ|été
+秋|automne|あき|秋|あき|automne
+冬|hiver|ふゆ|冬|ふゆ|hiver
+朝|matin|あさ・ちょう|朝ご飯|あさごはん|petit-déjeuner
+昼|midi|ひる|昼ご飯|ひるごはん|déjeuner
+夜|nuit|よる・や|夜|よる|nuit
+夕|soir|ゆう|夕方|ゆうがた|fin d'après-midi
+方|direction ; manière|かた・ほう|読み方|よみかた|façon de lire
+飯|repas|はん・めし|ご飯|ごはん|repas, riz
+料|frais ; matière|りょう|料金|りょうきん|tarif
+理|raison|り|料理|りょうり|cuisine
+物|chose|もの・ぶつ|買い物|かいもの|courses
+屋|boutique|や|本屋|ほんや|librairie
+館|bâtiment|かん|図書館|としょかん|bibliothèque
+図|plan|ず・と|地図|ちず|plan
+地|terre ; lieu|ち|地下|ちか|sous-sol
+鉄|fer|てつ|地下鉄|ちかてつ|métro
+線|ligne|せん|新幹線|しんかんせん|shinkansen
+乗|monter (dans)|の・じょう|乗る|のる|prendre (un transport)
+降|descendre (de)|お・こう|降りる|おりる|descendre
+切|couper|き・せつ|切符|きっぷ|billet
+番|numéro|ばん|一番|いちばん|le premier, le plus
+号|numéro|ごう|番号|ばんごう|numéro
+自|soi-même|じ|自分|じぶん|soi-même
+転|tourner|てん|自転車|じてんしゃ|vélo
+動|bouger|うご・どう|動く|うごく|bouger
+止|arrêter|と・し|止まる|とまる|s'arrêter
+走|courir|はし・そう|走る|はしる|courir
+歩|marcher|ある・ほ|歩く|あるく|marcher
+近|proche|ちか・きん|近い|ちかい|proche
+遠|loin|とお・えん|遠い|とおい|loin
+早|tôt|はや・そう|早い|はやい|tôt
+明|clair|あか・めい|明日|あした|demain
+昨|passé|さく|昨日|きのう|hier
+去|passé ; partir|きょ|去年|きょねん|l'an dernier
+始|commencer|はじ・し|始まる|はじまる|commencer
+終|finir|お・しゅう|終わる|おわる|finir
+開|ouvrir|あ・かい|開く|あく|s'ouvrir
+閉|fermer|し・へい|閉まる|しまる|se fermer
+待|attendre|ま・たい|待つ|まつ|attendre
+持|tenir|も・じ|持つ|もつ|tenir, avoir
+使|utiliser|つか・し|使う|つかう|utiliser
+作|fabriquer|つく・さく|作る|つくる|fabriquer
+住|habiter|す・じゅう|住む|すむ|habiter
+知|savoir|し・ち|知る|しる|savoir
+思|penser|おも・し|思う|おもう|penser
+考|réfléchir|かんが・こう|考える|かんがえる|réfléchir
+教|enseigner|おし・きょう|教える|おしえる|enseigner
+習|apprendre|なら・しゅう|習う|ならう|apprendre
+勉|effort|べん|勉強|べんきょう|études
+強|fort|つよ・きょう|強い|つよい|fort
+弱|faible|よわ・じゃく|弱い|よわい|faible
+働|travailler|はたら・どう|働く|はたらく|travailler
+仕|servir|し|仕事|しごと|travail
+事|chose ; affaire|こと・じ|大事|だいじ|important
+送|envoyer|おく・そう|送る|おくる|envoyer
+売|vendre|う・ばい|売る|うる|vendre
+貸|prêter|か・たい|貸す|かす|prêter
+借|emprunter|か・しゃく|借りる|かりる|emprunter
+答|réponse|こた・とう|答え|こたえ|réponse
+問|question|もん|問題|もんだい|problème
+題|sujet|だい|宿題|しゅくだい|devoirs
+意|idée ; sens|い|意味|いみ|sens
+味|goût|あじ・み|味|あじ|goût
+楽|plaisir|たの・らく|楽しい|たのしい|amusant
+音|son|おと・おん|音楽|おんがく|musique
+歌|chanson|うた・か|歌|うた|chanson
+写|copier ; photo|しゃ・うつ|写真|しゃしん|photo
+真|vrai|しん・ま|真ん中|まんなか|le milieu
+映|projeter|えい|映画|えいが|film
+画|image|が・かく|画家|がか|peintre
+旅|voyage|たび・りょ|旅行|りょこう|voyage
+家|maison|いえ・か|家族|かぞく|famille
+兄|grand frère|あに・きょう|兄|あに|grand frère
+姉|grande sœur|あね|姉|あね|grande sœur
+弟|petit frère|おとうと|弟|おとうと|petit frère
+妹|petite sœur|いもうと|妹|いもうと|petite sœur
+私|je ; privé|わたし・し|私|わたし|je, moi
+彼|lui|かれ|彼|かれ|lui
+犬|chien|いぬ・けん|犬|いぬ|chien
+鳥|oiseau|とり・ちょう|鳥|とり|oiseau
+色|couleur|いろ・しょく|黄色|きいろ|jaune
+重|lourd|おも・じゅう|重い|おもい|lourd
+軽|léger|かる・けい|軽い|かるい|léger
+広|large|ひろ・こう|広い|ひろい|spacieux
+低|bas|ひく・てい|低い|ひくい|bas
+短|court|みじか・たん|短い|みじかい|court
+悪|mauvais|わる・あく|悪い|わるい|mauvais
+良|bon|よ・りょう|良い|よい|bon
+好|aimer|す・こう|好き|すき|aimer bien
+港|port|みなと・こう|空港|くうこう|aéroport
+階|étage|かい|一階|いっかい|rez-de-chaussée
+室|pièce|しつ|教室|きょうしつ|salle de classe
+部|partie|ぶ・へ|部屋|へや|chambre
+所|lieu|ところ・しょ|台所|だいどころ|cuisine (pièce)
+場|endroit|ば・じょう|場所|ばしょ|endroit
+禁|interdit|きん|禁煙|きんえん|non-fumeur
+営|gérer|えい|営業中|えいぎょうちゅう|ouvert
+業|activité|ぎょう|授業|じゅぎょう|cours
+注|verser ; attention|ちゅう|注文|ちゅうもん|commande
+文|phrase ; texte|ぶん|文法|ぶんぽう|grammaire
+押|pousser|お・おう|押す|おす|pousser
+引|tirer|ひ・いん|引く|ひく|tirer
+危|danger|あぶ・き|危ない|あぶない|dangereux
+険|risque|けん|危険|きけん|danger
+非|non-|ひ|非常口|ひじょうぐち|sortie de secours
+常|habituel|じょう|日常|にちじょう|quotidien
+無|sans|む・ぶ|無料|むりょう|gratuit
+有|exister|ゆう|有名|ゆうめい|célèbre
+特|spécial|とく|特急|とっきゅう|express
+急|urgent|きゅう・いそ|急ぐ|いそぐ|se dépêcher
+普|ordinaire|ふ|普通|ふつう|normal
+通|passer|とお・つう|通る|とおる|passer
+発|partir|はつ|出発|しゅっぱつ|départ
+着|arriver ; porter|つ・き|着く|つく|arriver
+席|siège|せき|席|せき|siège
+指|doigt ; désigner|ゆび・し|指定席|していせき|place réservée
+定|fixer|てい|定食|ていしょく|menu du jour
+予|à l'avance|よ|予定|よてい|programme
+約|promesse ; environ|やく|予約|よやく|réservation
+酒|alcool|さけ・しゅ|お酒|おさけ|alcool
+菜|légume|さい|野菜|やさい|légumes
+野|champ|や・の|野球|やきゅう|baseball
+卵|œuf|たまご|卵|たまご|œuf
+焼|griller|や・しょう|焼き鳥|やきとり|brochettes de poulet
+計|mesurer|けい|時計|とけい|montre
+回|tour ; fois|かい|一回|いっかい|une fois
+度|fois ; degré|ど|今度|こんど|la prochaine fois
+次|suivant|つぎ・じ|次|つぎ|suivant
+最|le plus|さい|最初|さいしょ|le début
+初|premier|はじ・しょ|初めて|はじめて|pour la première fois
+同|même|おな・どう|同じ|おなじ|pareil
+違|différent|ちが・い|違う|ちがう|être différent
+全|tout|ぜん|全部|ぜんぶ|tout
+立|se lever|た・りつ|立つ|たつ|se lever
+座|s'asseoir|すわ・ざ|座る|すわる|s'asseoir
+起|se lever ; réveil|お・き|起きる|おきる|se réveiller
+寝|dormir|ね・しん|寝る|ねる|dormir
+洗|laver|あら・せん|洗う|あらう|laver
+遊|jouer|あそ・ゆう|遊ぶ|あそぶ|s'amuser
+泳|nager|およ・えい|泳ぐ|およぐ|nager
+呼|appeler|よ・こ|呼ぶ|よぶ|appeler
+忘|oublier|わす・ぼう|忘れる|わすれる|oublier
+覚|retenir|おぼ・かく|覚える|おぼえる|retenir
+困|être embêté|こま・こん|困る|こまる|être embêté
+助|aider|たす・じょ|助ける|たすける|aider
+親|parent|おや・しん|両親|りょうしん|parents
+紙|papier|かみ・し|手紙|てがみ|lettre
+用|usage|よう|用事|ようじ|une affaire à régler
+海|mer|うみ・かい|海|うみ|mer
+島|île|しま・とう|島|しま|île
+森|forêt|もり・しん|森|もり|forêt
+林|bois|はやし・りん|林|はやし|bois
+石|pierre|いし・せき|石|いし|pierre
+光|lumière|ひかり・こう|光|ひかり|lumière
+星|étoile|ほし・せい|星|ほし|étoile
+世|monde|せ・よ|世界|せかい|le monde
+界|monde ; limite|かい|世界|せかい|le monde
+町|ville|まち・ちょう|町|まち|ville
+村|village|むら・そん|村|むら|village
+都|capitale|と・つ|京都|きょうと|Kyoto
+京|capitale|きょう|東京|とうきょう|Tokyo
+県|préfecture|けん|県|けん|préfecture
+銀|argent (métal)|ぎん|銀行|ぎんこう|banque
+服|vêtement|ふく|服|ふく|vêtements
+着|porter|き|着物|きもの|kimono
+答|répondre|こた|答える|こたえる|répondre
+声|voix|こえ・せい|声|こえ|voix
+歌|chanter|うた|歌う|うたう|chanter
+弁|discours ; bento|べん|弁当|べんとう|bento
+当|toucher juste|とう|本当|ほんとう|vrai
+英|anglais ; héros|えい|英語|えいご|anglais
+漢|chinois (Han)|かん|漢字|かんじ|kanji
+字|caractère|じ|漢字|かんじ|kanji
+質|qualité|しつ|質問|しつもん|question
+説|expliquer|せつ|説明|せつめい|explication
+明|clair ; expliquer|めい|説明|せつめい|explication
+送|raccompagner|おく|見送る|みおくる|raccompagner
+`;
 
 /* ================= MOTEUR (sans DOM) ================= */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -574,11 +970,42 @@ UNITS.forEach(U=>{const u=U.d;UNIT_AT[u]=U;U.items=[];
 /* ゛ ゜ : simple test sur la décomposition Unicode */
 KANA.forEach(k=>{k.d=/[\u3099\u309a]/.test(k.ch.normalize("NFD"))?1:k.combo?2:0});
 
+/* ---- vocabulaire supplémentaire, verbes, adjectifs, kanji ---- */
+const DAYNEW={},addNew=(u,x)=>{(DAYNEW[u]=DAYNEW[u]||[]).push(x)};
+const isKj=c=>/[一-鿿]/.test(c);
+function kjForm(kana,kj,form){if(!kj)return"";let i=0;while(i<kana.length&&i<kj.length&&kana[kana.length-1-i]===kj[kj.length-1-i])i++;
+  const kp=kana.slice(0,kana.length-i),jp=kj.slice(0,kj.length-i);return kp&&form.startsWith(kp)?jp+form.slice(kp.length):""}
+const VKJ={"たべる":"食べる","のむ":"飲む","かう":"買う","みる":"見る","よむ":"読む","きく":"聞く","いく":"行く","かえる":"帰る","とる":"撮る"};
+const AKJ={"たかい":"高い","やすい":"安い","おおきい":"大きい","ちいさい":"小さい","おいしい":"美味しい","あたらしい":"新しい","ふるい":"古い","ちかい":"近い","とおい":"遠い","つめたい":"冷たい","あつい":"熱い","しずか":"静か","ゆうめい":"有名","べんり":"便利","きれい":"綺麗","にぎやか":"賑やか","いい":"良い"};
+const UNITDAYS=new Set(UNITS.map(U=>U.d));
+VOCAB2.forEach(T=>{const cand=[];for(let d=T.from;d<=T.to;d++)if(!UNITDAYS.has(d))cand.push(d);const days=cand.length?cand:[T.from];
+  T.w.forEach((s,i)=>{const[k,kj,fr,g,tags,...o]=s.split("|");const u=days[Math.floor(i*days.length/T.w.length)];
+    const w={cat:"word",k,kj:kj||KJ[k]||"",label:fr,fr:fr.replace(/\s*\([^)]*\)/g,"").trim(),g,u,r:toR(k),noun:g!=="x",tags:new Set((tags||"").split(",").filter(t=>t&&t!=="x")),mass:o.includes("mass"),def:o.includes("def"),city:o.includes("city"),theme:T.t};
+    const pl=o.find(x=>x.startsWith("pl="));if(pl)w.pl=pl.slice(3);WORDS.push(w);if(w.noun)NOUNS.push(w);addNew(u,w)})});
+VERBS2.forEach(s=>{const[d,kj,g,obj,inf,p1,p2,pp,aux,day]=s.split("|");const c=conj(d,g),u=+day;VKJ[d]=kj;
+  const v={cat:"word",verb:true,k:c.masu,dict:d,fr:inf,label:inf,u,r:toR(c.masu),obj:new Set(obj.split(",")),inf,p1,p2,pp,aux,c};VERBS.push(v);WORDS.push(v);addNew(u,v)});
+ADJS2.forEach(s=>{const[k,kj,t,m,f,pos,tags,day]=s.split("|");const u=+day;AKJ[k]=kj;
+  const a={cat:"word",adj:true,k,t,m,f,pos,u,fr:m,label:m,r:toR(k),tags:new Set(tags.split(",")),noPred:false};ADJS.push(a);WORDS.push(a);addNew(u,a)});
+WORDS.forEach(w=>{if(w.kj)return;w.kj=w.verb?kjForm(w.dict,VKJ[w.dict]||"",w.k):w.adj?(AKJ[w.k]||""):(KJ[w.k]||"")});
+const KANJI=[];{const seen=new Set();KANJI_SRC.trim().split("\n").forEach(l=>{const[ch,m,rd,ex,exr,exf]=l.split("|");if(!ch||seen.has(ch))return;seen.add(ch);KANJI.push({cat:"kanji",ch,m,rd,ex,exr,exf,exro:toR(exr)})})}
+KANJI.forEach((k,i)=>{k.u=21+Math.floor(i*275/KANJI.length);addNew(k.u,k)});
+/* reconnaissance vocale : orthographes possibles de chaque mot */
+const SPK={},addS=(k,v)=>{if(k&&v)(SPK[k]=SPK[k]||new Set).add(v)};
+function buildSPK(){Object.entries(KJ).forEach(([k,v])=>addS(k,v));WORDS.forEach(w=>{if(w.kj&&!w.verb)addS(w.k,w.kj)});
+  VERBS.forEach(v=>{const kj=VKJ[v.dict];if(kj)Object.values(v.c).forEach(f=>addS(f,kjForm(v.dict,kj,f)))});
+  ADJS.forEach(a=>{const kj=AKJ[a.k];if(!kj)return;const J=adjJ(a);[...J.base,...J.neg,...J.past,...J.sou,...J.att].forEach(f=>addS(f,kjForm(a.k,kj,f)))})}
+const NUMRE=/(いち|に|さん|よん|ご|ろく|なな|はち|きゅう|じゅう|ひゃく|びゃく|ぴゃく|せん|ぜん|まん)$/;
+function speechScore(heard,toks){const h=heard.replace(/[\s、。，．,.?？!！]/g,"");if(!h)return 0;let m=0;
+  for(const t0 of toks){const t=t0.replace(/[、。！？!?]/g,"");if(!t){m++;continue}
+    const cs=[t,toK(t),...(SPK[t]||[])];if(cs.some(x=>x&&h.includes(x))||(NUMRE.test(t)&&/[0-9０-９]/.test(h)))m++}
+  return m/toks.length}
+
 /* ---- français ---- */
 const VOW=/^[aeiouyàâäéèêëîïôöûüœh]/i;
 const isPl=n=>n.g==="mp"||n.g==="fp", isF=n=>n.g[0]==="f";
 const plur=n=>n.pl||(/[sxz]$/.test(n.fr)?n.fr:/au$/.test(n.fr)?n.fr+"x":n.fr+"s");
 function art(n,kind){const sg=n.fr,v=VOW.test(sg),pl=isPl(n),f=isF(n);
+  if(n.city){if(kind==="a")return"à "+sg;if(kind==="de"||kind==="neg")return de(sg);return sg}
   switch(kind){
     case"def":return pl?"les "+sg:v?"l'"+sg:(f?"la ":"le ")+sg;
     case"indef":return pl?"des "+sg:(f?"une ":"un ")+sg;
@@ -677,9 +1104,10 @@ function genTpl(c,ids,tries=14){for(let i=0;i<tries;i++){const id=rnd(ids),o=TPL
 /* ---- jours ---- */
 const NDAYS=300;
 function dayInfo(d){const U=UNIT_AT[d];if(U)return{t:U.t,type:"unit",U};
-  if(d<=90&&d>=40&&d%5===0)return{t:"Simulation de voyage",type:"sim"};
-  if(d%10===0)return{t:"Défi",type:"defi"};
-  return{t:"Révision",type:"rev"}}
+  const th=(DAYNEW[d]||[]).find(x=>x.theme),sfx=th?" · "+th.theme:"";
+  if(d<=90&&d>=40&&d%5===0)return{t:"Simulation de voyage"+sfx,type:"sim"};
+  if(d%10===0)return{t:"Défi"+sfx,type:"defi"};
+  return{t:(th?"Mots nouveaux":"Révision")+sfx,type:"rev"}}
 function makeCtx(day,intro){const ok=x=>x.u<day||(x.u===day&&(!intro||intro.has(x)));
   const tids=Object.keys(TPLU).filter(id=>TPLU[id]<day||(TPLU[id]===day&&(!intro||intro.has(id))));
   return{ok,tids,
@@ -699,8 +1127,20 @@ const exKana=(k,p)=>({kind:"choice",title:"Quel son fait ce caractère ?",big:k.
 const exKanaRev=(k,p)=>({kind:"choice",title:"Quel caractère se lit ainsi ?",big:k.r,bs:"rom",sub:"en "+scN(k.s)+pr(k.r),opts:kanaOpts(k,p).map(x=>x.ch),optJp:1,ans:k.ch,say:k.ch,show:k.ch+" = "+k.r,key:"r"+k.ch});
 const exDraw=(k,g)=>({kind:"draw",title:"Dessine ce caractère",big:k.r,bs:"rom",sub:scN(k.s)+pr(k.r)+(g?" · modèle en fond":""),ch:k.ch,s:k.s,guided:g,say:k.ch,show:k.ch+" = "+k.r+pr(k.r),key:"d"+k.ch});
 const wordFr=w=>w.verb?w.fr+" (verbe)":(w.label||w.fr);
-const exWordFr=(w,p)=>({kind:"choice",title:"Que veut dire ce mot ?",big:w.k,bs:"jp",say:w.k,opts:shuffle([wordFr(w),...sample(p.filter(x=>wordFr(x)!==wordFr(w)),3).map(wordFr)]),ans:wordFr(w),show:w.k+" ("+w.r+pr(w.r)+") = "+wordFr(w),key:"w"+w.k});
-const exFrWord=(w,p)=>({kind:"choice",title:"Comment dit-on « "+wordFr(w)+" » ?",opts:shuffle([w.k,...sample(p.filter(x=>x.k!==w.k),3).map(x=>x.k)]),optJp:1,ans:w.k,say:w.k,show:w.k+" ("+w.r+pr(w.r)+")",key:"f"+w.k});
+function opts(ans,cands,n){const o=[ans];for(const c of shuffle(cands)){if(o.length>n)break;if(c&&!o.includes(c))o.push(c)}return shuffle(o)}
+const wordSent=w=>({cat:"sent",j:[w.k],r:[w.r],fr:wordFr(w),key:"ws"+w.k});
+const exListen=(s,others)=>({kind:"choice",listen:true,title:"Écoute et choisis le sens",big:jpS(s),bs:"jp",say:sayS(s),opts:opts(s.fr,others.map(x=>x.fr),3),ans:s.fr,show:jpS(s)+" — "+roS(s)+" = "+s.fr,key:"l"+s.fr});
+const exListenWord=(w,p)=>({kind:"choice",listen:true,title:"Écoute et choisis le sens",big:w.k,bs:"jp",say:w.k,opts:opts(wordFr(w),p.filter(x=>x.k!==w.k).map(wordFr),3),ans:wordFr(w),show:w.k+" ("+w.r+") = "+wordFr(w),key:"lw"+w.k});
+const exListenType=s=>({kind:"type",listen:true,title:"Écoute et écris en rōmaji",big:jpS(s),bs:"jp",say:sayS(s),acc:[roS(s),...(s.alt||[])],show:jpS(s)+" — "+roS(s)+" = "+s.fr,key:"lt"+s.fr});
+function exListenTiles(s,others){const e=exTiles(s,others,false);return Object.assign(e,{listen:true,title:"Écoute et remets les mots dans l'ordre",big:jpS(s),bs:"jp",key:"ll"+s.fr})}
+const exSpeak=(s,fromFr)=>({kind:"speak",title:fromFr?"Dis-le en japonais":"Répète à voix haute",big:fromFr?s.fr:jpS(s),bs:fromFr?"txt":"jp",sub:fromFr?"Appuie sur le micro, puis parle.":roS(s)+pr(roS(s)),say:sayS(s),toks:s.j,show:jpS(s)+" — "+roS(s),fb:fromFr?exSentType(s,true):exListenType(s),key:"sp"+s.fr});
+const exKanjiMean=(k,p)=>({kind:"choice",title:"Que veut dire ce kanji ?",big:k.ch,bs:"jp kj",opts:opts(k.m,p.map(x=>x.m),3),ans:k.m,say:k.exr,show:k.ch+" = "+k.m+" · lectures : "+k.rd,key:"km"+k.ch});
+const exMeanKanji=(k,p)=>({kind:"choice",title:"Quel kanji veut dire « "+k.m+" » ?",opts:opts(k.ch,p.map(x=>x.ch),3),optJp:1,ans:k.ch,say:k.exr,show:k.ch+" = "+k.m,key:"mk"+k.ch});
+const exKanjiRead=(k,p)=>({kind:"choice",title:"Comment se lit ce mot ?",big:k.ex,bs:"jp kj",sub:"« "+k.exf+" »",opts:opts(k.exr,p.map(x=>x.exr),3),optJp:1,ans:k.exr,say:k.exr,show:k.ex+" = "+k.exr+" ("+k.exro+") : "+k.exf,key:"kr"+k.ch});
+const exWordKj=(w,p)=>({kind:"choice",title:"Comment se lit ce mot ?",big:w.kj,bs:"jp kj",sub:"« "+wordFr(w)+" »",opts:opts(w.k,p.map(x=>x.k),3),optJp:1,ans:w.k,say:w.k,show:w.kj+" = "+w.k+" ("+w.r+")",key:"wk"+w.k});
+
+const exWordFr=(w,p)=>({kind:"choice",title:"Que veut dire ce mot ?",big:w.k,bs:"jp",say:w.k,opts:opts(wordFr(w),p.filter(x=>x.k!==w.k).map(wordFr),3),ans:wordFr(w),show:w.k+" ("+w.r+pr(w.r)+") = "+wordFr(w),key:"w"+w.k});
+const exFrWord=(w,p)=>({kind:"choice",title:"Comment dit-on « "+wordFr(w)+" » ?",opts:opts(w.k,p.filter(x=>wordFr(x)!==wordFr(w)).map(x=>x.k),3),optJp:1,ans:w.k,say:w.k,show:w.k+" ("+w.r+pr(w.r)+")",key:"f"+w.k});
 const exWordType=w=>({kind:"type",title:"Écris ce mot en rōmaji",big:w.k,bs:"jp",say:w.k,acc:[w.r],show:w.r+pr(w.r)+" = "+wordFr(w),key:"t"+w.k});
 function exTiles(s,others,ro){const toks=ro?s.r:s.j,set=new Set(toks);
   const d=[...new Set(shuffle(others.flatMap(x=>ro?x.r:x.j)).filter(t=>!set.has(t)))].slice(0,toks.length>4?3:2);
@@ -713,10 +1153,12 @@ function exParticle(s){const i=rnd(partIdx(s));return{kind:"choice",title:"Quell
 
 /* Génère une série. day : jour atteint ; intro : éléments déjà présentés le jour même (ou null) ; newU : jour du contenu « nouveau » */
 function genSession(o){const{day,n,kinds,intro,newU,hard}=o,c=makeCtx(day,intro),recent=x=>x.u>=day-12;
-  const K=KANA.filter(k=>c.ok(k)&&(kinds.has("kana")||(kinds.has("hira")&&k.s==="h")||(kinds.has("kata")&&k.s==="k")));
-  const Wd=kinds.has("word")?WORDS.filter(c.ok):[];
-  const Ph=kinds.has("sent")||kinds.has("part")?PHRASES.filter(c.ok):[];
-  const T=kinds.has("sent")||kinds.has("part")?c.tids:[];
+  const has=k=>kinds.has(k);
+  const K=KANA.filter(k=>c.ok(k)&&(has("kana")||(has("hira")&&k.s==="h")||(has("kata")&&k.s==="k")));
+  const Wd=has("word")||has("listen")||has("speak")||has("kanji")?WORDS.filter(c.ok):[];
+  const KJs=has("kanji")?KANJI.filter(c.ok):[];
+  const needS=has("sent")||has("part")||has("listen")||has("speak");
+  const Ph=needS?PHRASES.filter(c.ok):[],T=needS?c.tids:[];
   const isNew=x=>newU!=null&&x.u===newU;
   const pk=a=>{const nw=a.filter(isNew),rc=a.filter(recent);const r=Math.random();return nw.length&&r<.55?rnd(nw):rc.length&&r<.8?rnd(rc):rnd(a)};
   const newT=T.filter(id=>newU!=null&&TPLU[id]===newU),recT=T.filter(id=>TPLU[id]>=day-12);
@@ -727,41 +1169,56 @@ function genSession(o){const{day,n,kinds,intro,newU,hard}=o,c=makeCtx(day,intro)
     return Ph.length?pk(Ph):null}
   function others(s,k){const out=[];if(s.tp)for(let i=0;i<10&&out.length<k;i++){const x=genTpl(c,[s.tp],3);if(x&&x.fr!==s.fr&&!out.some(y=>y.fr===x.fr))out.push(x)}
     const pool=shuffle([...Ph,...(T.length?Array.from({length:6},()=>genTpl(c,T,3)).filter(Boolean):[])]).filter(x=>x.fr!==s.fr);
-    for(const x of pool){if(out.length>=k)break;if(!out.some(y=>y.fr===x.fr))out.push(x)}return out}
-  const DW=WORDS.filter(w=>w.u<=Math.max(day,14));
-  const g=[],sW=(Ph.length||T.length)?(day<8?1:day<26?2.2:3.6):0,hw=hard?2.2:1;
-  if(K.length){const f=K.some(isNew)?3:day<30?1:.35;
+    for(const x of pool){if(out.length>=k)break;if(!out.some(y=>y.fr===x.fr))out.push(x)}
+    if(out.length<k)for(const p of shuffle(PHRASES.filter(x=>x.u<=Math.max(day,8)&&x.fr!==s.fr))){if(out.length>=k)break;if(!out.some(y=>y.fr===p.fr))out.push(p)}
+    return out}
+  const DW=WORDS.filter(w=>w.u<=Math.max(day,14)),DK=KANJI.filter(k=>k.u<=Math.max(day,45));
+  const learned=new Set(KANJI.filter(c.ok).map(k=>k.ch));
+  const WK=Wd.filter(w=>w.kj&&[...w.kj].some(isKj)&&[...w.kj].every(ch=>!isKj(ch)||learned.has(ch)));
+  const g=[],sW=(Ph.length||T.length)?(day<8?1:day<26?2.2:3.4):0,hw=hard?2.2:1,solo=kinds.size<=2;
+  if(K.length){const f=K.some(isNew)?3:day<30?1:.3;
     g.push(["kana",3*f,()=>exKana(pk(K),K)],["kanar",2*f,()=>exKanaRev(pk(K),K)]);
-    const KD=K.filter(k=>!k.combo);if(kinds.has("draw")&&KD.length)g.push(["draw",f,()=>{const k=pk(KD);return exDraw(k,isNew(k))}])}
-  if(Wd.length){const f=Wd.some(isNew)?2:1;g.push(["wfr",2*f,()=>exWordFr(pk(Wd),DW)],["frw",1.4*f,()=>exFrWord(pk(Wd),DW)],["wty",(day>=3?1.3:.6)*f*hw,()=>exWordType(pk(Wd))])}
-  if(sW){if(kinds.has("sent")){
-      g.push(["tiles",sW,()=>{const s=sent();return s&&exTiles(s,others(s,4),day<16||Math.random()<.35)}],
-        ["sfr",sW*.7,()=>{const s=sent();return s&&exSentFr(s,others(s,3))}],
-        ["frs",sW*.6,()=>{const s=sent();return s&&exFrSent(s,others(s,2))}],
-        ["sty",sW*(day>=40?.9:.4)*hw,()=>{const s=sent();return s&&exSentType(s,day>=40&&Math.random()<.5)}])}
-    if(kinds.has("part"))g.push(["part",kinds.size===1?3:sW*.45,()=>{for(let i=0;i<8;i++){const s=sent();if(s&&partIdx(s).length)return exParticle(s)}return null}])}
+    const KD=K.filter(k=>!k.combo);if(has("draw")&&KD.length)g.push(["draw",f,()=>{const k=pk(KD);return exDraw(k,isNew(k))}])}
+  if(has("word")&&Wd.length){const f=Wd.some(isNew)?2:1;g.push(["wfr",2*f,()=>exWordFr(pk(Wd),DW)],["frw",1.4*f,()=>exFrWord(pk(Wd),DW)],["wty",(day>=3?1.3:.6)*f*hw,()=>exWordType(pk(Wd))])}
+  if(has("kanji")){if(KJs.length){const f=solo?2:KJs.some(isNew)?2.2:.7;
+      g.push(["kjm",1.4*f,()=>exKanjiMean(pk(KJs),DK)],["mkj",f,()=>exMeanKanji(pk(KJs),DK)],["kjr",f,()=>exKanjiRead(pk(KJs),DK)])}
+    if(WK.length)g.push(["wkj",solo?2:.9,()=>exWordKj(pk(WK),DW.filter(w=>w.k!==w.kj))])}
+  if(sW&&has("sent"))g.push(["tiles",sW,()=>{const s=sent();return s&&exTiles(s,others(s,4),day<16||Math.random()<.35)}],
+      ["sfr",sW*.6,()=>{const s=sent();return s&&exSentFr(s,others(s,3))}],
+      ["frs",sW*.5,()=>{const s=sent();return s&&exFrSent(s,others(s,2))}],
+      ["sty",sW*(day>=40?.9:.4)*hw,()=>{const s=sent();return s&&exSentType(s,day>=40&&Math.random()<.5)}]);
+  if(sW&&has("part"))g.push(["part",solo?3:sW*.4,()=>{for(let i=0;i<8;i++){const s=sent();if(s&&partIdx(s).length)return exParticle(s)}return null}]);
+  if(has("listen")){const f=solo?3:day>=3?1.5:.6;
+    if(Wd.length)g.push(["lisw",f*.8,()=>exListenWord(pk(Wd),DW)],["list",f*.6,()=>{const s=Math.random()<.5||!sW?wordSent(pk(Wd)):sent();return s&&exListenType(s)}]);
+    if(sW)g.push(["lis",f,()=>{const s=sent();return s&&exListen(s,others(s,3))}],["listl",f*.6,()=>{const s=sent();return s&&s.j.length>1?exListenTiles(s,others(s,3)):null}])}
+  if(has("speak")){const f=solo?3:day>=2?1.4:.5;
+    g.push(["spk",f,()=>{const s=Math.random()<.35&&Wd.length||!sW?(Wd.length?wordSent(pk(Wd)):null):sent();return s&&exSpeak(s,false)}]);
+    if(sW&&day>=30)g.push(["spkf",f*.7,()=>{const s=sent();return s&&exSpeak(s,true)}])}
   if(!g.length)return[];
   const out=[];let guard=0;
   while(out.length<n&&guard++<900){const tot=g.reduce((s,x)=>s+x[1],0);let r=Math.random()*tot,ch=g[g.length-1];for(const x of g){r-=x[1];if(r<=0){ch=x;break}}
     const l=out.length;if(l>=2&&out[l-1].t===ch[0]&&out[l-2].t===ch[0]&&g.length>1)continue;
     const e=ch[2]();if(!e)continue;e.t=ch[0];if(out.slice(-5).some(x=>x.key===e.key)&&guard<800)continue;out.push(e)}
   return out}
-const DAYK=new Set(["kana","draw","word","sent","part"]);
-function partOf(a,bl,b){const i=bl.indexOf(b);return i<0?[]:a.slice(Math.round(a.length*i/bl.length),Math.round(a.length*(i+1)/bl.length))}
-function genDay(day){const info=dayInfo(day),U=info.U;
-  if(!U){const txt=info.type==="defi"?"Jour de défi : beaucoup d'exercices à écrire toi-même. Les phrases sont générées, elles changent à chaque fois.":info.type==="sim"?"Simulation de voyage : tu es au Japon, tout passe par des phrases utiles. Elles sont générées à partir de tout ce que tu as appris.":"Jour de révision : on mélange tout ce que tu as vu, surtout les dernières leçons. Les phrases changent à chaque fois.";
-    const out=[{kind:"learn",head:"Le point du jour",title:"Jour "+day+" : "+info.t,text:txt}];
-    for(let b=0;b<3;b++)out.push(...genSession({day,n:10,kinds:info.type==="sim"?new Set(["sent","part","word"]):DAYK,intro:null,newU:null,hard:info.type==="defi"}));return out}
-  const K=U.items.filter(x=>x.cat==="kana"),W=U.items.filter(x=>x.cat==="word"),P=U.items.filter(x=>x.cat==="sent"),T=U.items.filter(x=>x.cat==="tpl");
+const DAYK=new Set(["kana","draw","word","sent","part","listen","speak","kanji"]);
+const NB=6;
+function partOf(a,bl,b){bl=bl.slice(0,Math.max(1,Math.min(bl.length,a.length)));const i=bl.indexOf(b);return i<0?[]:a.slice(Math.round(a.length*i/bl.length),Math.round(a.length*(i+1)/bl.length))}
+function genDay(day){const info=dayInfo(day),U=info.U,extra=DAYNEW[day]||[],items=[...(U?U.items:[]),...extra];
+  const K=items.filter(x=>x.cat==="kana"),W=items.filter(x=>x.cat==="word"),P=items.filter(x=>x.cat==="sent"),T=items.filter(x=>x.cat==="tpl"),KJs=items.filter(x=>x.cat==="kanji");
+  let tip;if(U)tip=U.tip;else{const th=[...new Set(W.map(w=>w.theme).filter(Boolean))];
+    tip=(info.type==="defi"?"Jour de défi : beaucoup d'exercices à écrire et à dire toi-même.":info.type==="sim"?"Simulation de voyage : tu es au Japon, tout passe par des phrases utiles, générées à partir de ce que tu as appris.":"On révise tout ce que tu as vu, surtout les dernières leçons.")+
+      (W.length?" Nouveaux mots aujourd'hui"+(th.length?" ("+th.join(", ")+")":"")+".":"")+(KJs.length?" Et un nouveau kanji.":"")+" Les phrases sont générées : elles changent à chaque fois."}
   const rows=[];K.forEach(k=>{const last=rows[rows.length-1];if(last&&last.length<(k.combo?3:5)&&last[0].s===k.s&&!!last[0].combo===!!k.combo)last.push(k);else rows.push([k])});
-  const has=K.length>0,kb=[0,1],wb=has?[1,2]:[0,1],pb=has?[1,2]:[0,1,2],tb=has?[2]:W.length?[1,2]:[0,1];
-  const intro=new Set,out=[{kind:"learn",head:"Le point du jour",title:"Jour "+day+" : "+U.t,text:U.tip}];
-  for(let b=0;b<3;b++){
+  const hk=K.length>0,kb=[0,1,2],wb=hk?[1,2,3,4]:[0,1,2,3],pb=hk?[2,3,4]:[0,1,2,3,4],tb=hk?[4,5]:[1,2,3],jb=[2];
+  const intro=new Set,out=[{kind:"learn",head:"Le point du jour",title:"Jour "+day+" : "+info.t,text:tip}];
+  const kinds=info.type==="sim"?new Set(["sent","part","word","listen","speak","kanji"]):DAYK;
+  for(let b=0;b<NB;b++){
     partOf(rows,kb,b).forEach(r=>{r.forEach(k=>intro.add(k));out.push({kind:"learn",head:r[0].s==="h"?"Nouveaux hiragana":"Nouveaux katakana",row:r,say:r.map(k=>k.ch).join("、")})});
-    partOf(W,wb,b).forEach(w=>{intro.add(w);out.push({kind:"learn",head:w.verb?"Nouveau verbe":w.adj?"Nouvel adjectif":"Nouveau mot",big:w.k,rom:w.r,fr:w.verb?w.fr+" — forme du dictionnaire : "+w.dict:w.adj&&w.t==="na"?w.fr+" (adjectif en な)":w.fr,say:w.k})});
+    partOf(W,wb,b).forEach(w=>{intro.add(w);out.push({kind:"learn",head:w.verb?"Nouveau verbe":w.adj?"Nouvel adjectif":"Nouveau mot",big:w.k,kj:w.kj,rom:w.r,fr:w.verb?w.fr+" — forme du dictionnaire : "+w.dict:w.adj&&w.t==="na"?w.label+" (adjectif en な)":w.label,say:w.k})});
+    partOf(KJs,jb,b).forEach(k=>{intro.add(k);out.push({kind:"learn",head:"Nouveau kanji",kanji:k,say:k.exr})});
     partOf(P,pb,b).forEach(p=>{intro.add(p);out.push({kind:"learn",head:"Nouvelle phrase",sent:p,say:sayS(p)})});
     partOf(T,tb,b).forEach(t=>{intro.add(t.id);const ex=genTpl(makeCtx(day,intro),[t.id],20);out.push({kind:"learn",head:"Nouveau modèle de phrase",pat:TPL[t.id].pat,pf:TPL[t.id].pf,sent:ex,say:ex?sayS(ex):""})});
-    out.push(...genSession({day,n:10,kinds:DAYK,intro,newU:day}))}
+    out.push(...genSession({day,n:10,kinds,intro,newU:day,hard:info.type==="defi"}))}
   return out}
 
 /* ---- dialogue hors ligne : questions d'un ami + vérification souple ---- */
@@ -799,6 +1256,8 @@ function nextQ(day,last){let pool=QS.filter(q=>q.u<=day&&q!==last);if(!pool.leng
   const o=q.gen?q.gen(day):{q:q.q,f:q.f,ex:q.ex};return Object.assign({src:q},o)}
 const checkA=(q,ans,day)=>q.src.t(norm(ans),day);
 
+buildSPK();
+
 /* ================= APPLI (DOM) ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -833,6 +1292,10 @@ async function speak(t){if(!t)return;
   if(TT){try{await TT.speak(t,{language:"ja",rate:.85})}catch(e){}return}
   if(synth){try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;synth.speak(u);return}catch(e){}}
   if(!warned){warned=true;toast("Pas de voix japonaise ici. Ouvre la page dans Chrome pour entendre la prononciation.")}}
+const hasVoice=()=>!!(jaVoice||TT);
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition||null;let micOff=false;
+const MICSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const PLAYSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 let AC=null;
 function tone(ok){if(!st.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
   (ok?[[784,0],[1175,.1]]:[[233,0],[175,.14]]).forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;
@@ -894,40 +1357,60 @@ if(document.fonts)document.fonts.load('400 120px "M PLUS Rounded 1c"',KANA.map(k
 /* ---- moteur de leçon ---- */
 let L=null;
 function startSession(list,meta){if(!list.length){toast(meta.empty||"Pas encore de contenu ici.");return}
-  L={q:list.slice(),total:list.filter(e=>e.kind!=="learn").length,ok:0,wrong:0,meta,retry:new Map(),state:"ask"};$("#qc").hidden=true;$("#lesson").hidden=false;document.body.style.overflow="hidden";next()}
-function next(){if(!L.q.length)return finish();L.cur=L.q.shift();L.state="ask";L.cur.kind==="learn"?renderLearn():renderEx()}
+  micOff=false;L={q:list.slice(),total:list.filter(e=>e.kind!=="learn").length,ok:0,wrong:0,meta,retry:new Map(),state:"ask"};$("#qc").hidden=true;$("#lesson").hidden=false;document.body.style.overflow="hidden";next()}
+function next(){if(!L.q.length)return finish();L.cur=L.q.shift();L.state="ask";if(L.cur.kind==="speak"&&(!SRC||micOff))L.cur=Object.assign({},L.cur.fb,{t:"fb"});L.cur.kind==="learn"?renderLearn():renderEx()}
+function swapFb(){if(L&&L.cur&&L.cur.kind==="speak"){if(L.rec)try{L.rec.abort()}catch(x){}L.cur=Object.assign({},L.cur.fb,{t:"fb"});L.state="ask";renderEx()}}
 const bar=()=>{$("#lbar").style.width=(100*L.ok/Math.max(1,L.total))+"%"};
 const tokGrid=s=>`<div class="lsent say" data-say="${esc(sayS(s))}">${s.j.map((t,i)=>`<div><b class="jp">${esc(t)}</b><span>${esc(s.r[i])}</span><small>« ${esc(frP(s.r[i]))} »</small></div>`).join("")}</div>`;
 function renderLearn(){const e=L.cur,B=$("#lbody");bar();B.classList.remove("locked");
   let h=`<p class="qt" style="color:var(--red)">${esc(e.head)}</p>`;
   if(e.text)h+=`<h1>${esc(e.title)}</h1><p style="font-size:17px">${esc(e.text)}</p>`;
   else if(e.row)h+=`<div class="lrow">${e.row.map(k=>`<button class="say" data-say="${esc(k.ch)}"><b class="jp">${esc(k.ch)}</b><span>${esc(k.r)}</span><small>« ${esc(frWord(k.r))} »</small></button>`).join("")}</div><p class="qsub">Touche un caractère pour l'entendre. En bleu le rōmaji, entre « » la prononciation à la française.</p>`;
+  else if(e.kanji){const k=e.kanji;h+=`<div class="qbig jp kj say" data-say="${esc(k.exr)}">${esc(k.ch)}</div><p class="lfr">${esc(k.m)}</p><p class="lpr">Lectures : ${esc(k.rd)}</p><div class="patb say" data-say="${esc(k.exr)}"><div class="jp">${esc(k.ex)}</div><p>${esc(k.exr)} · ${esc(k.exro)} — ${esc(k.exf)}</p></div><p class="qsub" style="margin-top:10px">Un kanji a souvent plusieurs lectures selon le mot. Retiens surtout le sens et le mot exemple.</p>`}
   else if(e.pat)h+=`<div class="patb"><div class="jp">${esc(e.pat)}</div><p>= ${esc(e.pf)}</p></div>${e.sent?`<p class="qsub" style="margin:14px 0 0">Exemple (les phrases de ce modèle sont générées et changent à chaque fois) :</p>${tokGrid(e.sent)}<p class="lfr">= ${esc(e.sent.fr)}</p>`:""}`;
   else if(e.sent)h+=`${tokGrid(e.sent)}<p class="lfr">= ${esc(e.sent.fr)}</p>`;
-  else h+=`<div class="qbig jp say" data-say="${esc(e.say)}">${esc(e.big)}</div><p class="lrom">${esc(e.rom)}</p><p class="lpr">se dit « ${esc(frP(e.rom))} »</p><p class="lfr">= ${esc(e.fr)}</p>`;
+  else h+=`${e.kj&&e.kj!==e.big?`<p class="lkj jp">${esc(e.kj)}</p>`:""}<div class="qbig jp say" data-say="${esc(e.say)}">${esc(e.big)}</div><p class="lrom">${esc(e.rom)}</p><p class="lpr">se dit « ${esc(frP(e.rom))} »</p><p class="lfr">= ${esc(e.fr)}</p>`;
   if(e.say)h+=`<p style="text-align:center;margin:6px 0"><button class="spk" data-say="${esc(e.say)}">Écouter</button></p>`;
   B.innerHTML=h;B.scrollTop=0;if(e.say)speak(e.say);
   const F=$("#lfoot");F.className="lfoot";F.innerHTML=`<div><div class="row"><button class="btn ghost" id="lskip" style="flex:0 0 38%">Passer les présentations</button><button class="btn" id="cont">J'ai compris</button></div></div>`;
   $("#cont").onclick=next;$("#lskip").onclick=()=>{while(L.q.length&&L.q[0].kind==="learn")L.q.shift();next()}}
 function renderEx(){const e=L.cur,B=$("#lbody");bar();B.classList.remove("locked");
   let h=`<p class="qt">${esc(e.title)}</p>`;
-  if(e.big!=null)h+=`<div class="qbig ${e.bs||"txt"} ${e.bs==="jp"?"jp say":""}" ${e.bs==="jp"&&e.say?`data-say="${esc(e.say)}"`:""}>${esc(e.big)}</div>`;
-  if(e.sub)h+=`<p class="qsub">${esc(e.sub)}</p>`;B.innerHTML=h+'<div id="area"></div>';B.scrollTop=0;
+  const jp=(e.bs||"").startsWith("jp"),lis=e.listen&&hasVoice();
+  if(lis)h+=`<div class="playw"><button class="play" data-say="${esc(e.say)}" aria-label="Réécouter">${PLAYSVG}</button><p class="qsub" style="margin:0">Touche pour réécouter</p></div>`;
+  else if(e.big!=null)h+=`<div class="qbig ${e.bs||"txt"} ${jp?"say":""}" ${jp&&e.say?`data-say="${esc(e.say)}"`:""}>${esc(e.big)}</div>`;
+  if(e.sub)h+=`<p class="qsub">${esc(e.sub)}</p>`;B.innerHTML=h+'<div id="area"></div>';B.scrollTop=0;if(lis)setTimeout(()=>speak(e.say),250);L.tried=false;L.heard=null;L.score=0;
   const F=$("#lfoot");F.className="lfoot";F.innerHTML='<div><button class="btn go" id="chk" disabled>Vérifier</button></div>';$("#chk").onclick=check;
   const area=$("#area"),cb=()=>{$("#chk").disabled=L.ui.get()==null};
   if(e.kind==="choice")L.ui=mChoice(area,e.opts,e.optJp,cb);
   else if(e.kind==="tiles")L.ui=mTiles(area,e.tiles,e.jp,cb);
   else if(e.kind==="type")L.ui=mType(area,cb,check);
+  else if(e.kind==="speak"){area.innerHTML=`<div class="micw"><button class="mic" id="mic" aria-label="Parler">${MICSVG}</button><p class="qsub" id="mics" style="margin:0">Touche le micro, puis parle</p><button class="spk" data-say="${esc(e.say)}">Écouter le modèle</button></div>`;
+    L.ui={get:()=>L.heard};$("#mic").onclick=()=>listenMic(e);
+    F.innerHTML='<div><div class="row"><button class="btn ghost" id="nomic" style="flex:0 0 42%">Je ne peux pas parler maintenant</button><button class="btn go" id="chk" disabled>Vérifier</button></div></div>';
+    $("#chk").onclick=check;$("#nomic").onclick=()=>{micOff=true;toast("D'accord : plus d'exercices oraux pendant cette leçon.");swapFb()}}
   else{const pad=makePad(area,e.guided?e.ch:"",cb);L.ui={get:()=>pad.empty?null:1,pad}}}
-async function check(){if(!L||L.state!=="ask")return;const e=L.cur,v=L.ui.get();if(v==null)return;L.state="busy";let ok,extra="";
-  if(e.kind==="choice"){ok=v===e.ans;L.ui.mark(e.ans)}
+function listenMic(e){if(L.rec||L.state!=="ask")return;let r;try{r=new SRC()}catch(x){micOff=true;return swapFb()}
+  r.lang="ja-JP";r.interimResults=false;r.maxAlternatives=5;L.rec=r;const s=$("#mics"),b=$("#mic");b.classList.add("on");s.textContent="J'écoute… parle maintenant";
+  r.onresult=ev=>{const alts=[...ev.results[0]].map(a=>a.transcript);let best=-1,bt=alts[0]||"";for(const t of alts){const sc=speechScore(t,e.toks);if(sc>best){best=sc;bt=t}}
+    L.heard=bt;L.score=Math.max(0,best);s.textContent="Entendu : « "+bt+" »";check()};
+  r.onerror=ev=>{if(["not-allowed","service-not-allowed","audio-capture"].includes(ev.error)){micOff=true;toast("Micro indisponible ici : les exercices oraux sont remplacés pendant cette leçon.");L.rec=null;return swapFb()}
+    s.textContent=ev.error==="no-speech"?"Je n'ai rien entendu. Touche le micro et réessaie.":"La reconnaissance n'a pas marché ("+ev.error+"). Réessaie."};
+  r.onend=()=>{L&&(L.rec=null);b.classList.remove("on")};
+  try{r.start()}catch(x){L.rec=null;b.classList.remove("on")}}
+async function check(){if(!L||L.state!=="ask")return;const e=L.cur,v=L.ui.get();if(v==null)return;let ok,extra="";
+  if(e.kind==="speak"){ok=L.score>=.6;if(!ok&&!L.tried){L.tried=true;L.heard=null;$("#mics").textContent="Pas tout à fait ("+Math.round(L.score*100)+" % des mots reconnus). Écoute le modèle, puis réessaie.";tone(false);setTimeout(()=>speak(e.say),350);return}
+    extra="Le téléphone a entendu : « "+L.heard+" » ("+Math.round(L.score*100)+" % des mots reconnus)"}
+  L.state="busy";
+  if(e.kind==="speak"){}
+  else if(e.kind==="choice"){ok=v===e.ans;L.ui.mark(e.ans)}
   else if(e.kind==="tiles")ok=v.join("|")===e.ans.join("|");
   else if(e.kind==="type")ok=e.acc.some(a=>norm(a)===norm(v));
   else{const r=await judge(L.ui.pad,e.ch,e.s);ok=r.ok;extra="Ressemblance avec le modèle (en rouge) : "+Math.round(r.sim*100)+" %";L.ui.pad.showModel(e.ch);L.ui.pad.locked=true}
   tone(ok);setTimeout(()=>speak(e.say),ok?250:450);
   $("#lbody").classList.add("locked");L.state="fb";L.res=ok;
   const F=$("#lfoot");F.className="lfoot "+(ok?"ok":"ko");
-  F.innerHTML=`<div><p class="fbt">${ok?rnd(["Bravo !","Parfait !","Exact !","Bien joué !"]):"Pas tout à fait"}</p><p class="fbx">${ok?"":"Bonne réponse : "}<b class="jp say" data-say="${esc(e.say||"")}">${esc(e.show)}</b>${extra?"<br>"+esc(extra):""}</p><div class="row">${e.kind==="draw"&&!ok?'<button class="btn ghost" id="ovr">En fait, c\'était bon</button>':""}<button class="btn ${ok?"go":"bad"}" id="cont">Continuer</button></div></div>`;
+  F.innerHTML=`<div><p class="fbt">${ok?rnd(["Bravo !","Parfait !","Exact !","Bien joué !"]):"Pas tout à fait"}</p><p class="fbx">${ok?"":"Bonne réponse : "}<b class="jp say" data-say="${esc(e.say||"")}">${esc(e.show)}</b>${extra?"<br>"+esc(extra):""}</p><div class="row">${(e.kind==="draw"||e.kind==="speak")&&!ok?'<button class="btn ghost" id="ovr">En fait, c\'était bon</button>':""}<button class="btn ${ok?"go":"bad"}" id="cont">Continuer</button></div></div>`;
   $("#cont").onclick=cont;const o=$("#ovr");if(o)o.onclick=()=>{L.res=true;cont()}}
 function cont(){if(L.state!=="fb")return;const e=L.cur;
   if(L.res){L.ok++;st.xp+=2}else{L.wrong++;const n=(L.retry.get(e)||0)+1;L.retry.set(e,n);
@@ -936,7 +1419,7 @@ function cont(){if(L.state!=="fb")return;const e=L.cur;
   if(L.meta.blocks&&L.res&&L.ok%10===0&&L.q.length)return pauseScr();
   next()}
 function pauseScr(){L.state="pause";const b=Math.round(L.ok/10);bar();
-  $("#lbody").innerHTML=`<div class="end"><div class="stamp">${b}/3</div><h1>Bloc ${b} terminé</h1><p class="lead">Fais une pause si tu veux. La leçon reprend exactement ici.</p></div>`;
+  $("#lbody").innerHTML=`<div class="end"><div class="stamp">${b}/${NB}</div><h1>Bloc ${b} terminé</h1><p class="lead">Fais une pause si tu veux. La leçon reprend exactement ici.</p></div>`;
   const F=$("#lfoot");F.className="lfoot";F.innerHTML='<div><button class="btn" id="cont">Continuer</button></div>';$("#cont").onclick=next}
 function finish(){const m=L.meta;let msg="";L.state="done";
   if(m.day&&m.day===st.day&&st.day<=NDAYS){st.day++;st.avail=dstr(1);msg=st.day<=NDAYS?"Le jour "+st.day+" se débloque à minuit.":"Tu as terminé les 300 jours !"}
@@ -954,7 +1437,7 @@ function show(t){tab=t;document.querySelectorAll("nav.tabs button").forEach(b=>b
   ({path:viewPath,prac:viewPrac,conv:viewConv,abc:viewAbc})[t]();hdr();if(t!=="path")window.scrollTo(0,0)}
 
 function viewPath(){const off=[0,48,72,48,0,-48,-72,-48],lk=locked();
-  let h=`<h1>Ton parcours</h1><p class="lead">300 jours : 3 mois pour te débrouiller en voyage, puis la conversation. Un nouveau jour se débloque chaque nuit à minuit. Tu peux refaire les jours déjà faits autant que tu veux.</p>`;
+  let h=`<h1>Ton parcours</h1><p class="lead">300 jours d'environ 1 h (60 exercices en 6 blocs) : 3 mois pour te débrouiller en voyage, puis la conversation. Un nouveau jour se débloque chaque nuit à minuit. Tu peux refaire les jours déjà faits autant que tu veux.</p>`;
   if(lk&&st.day<=NDAYS)h+=`<div class="soon" style="margin-bottom:8px"><b style="color:var(--ink)">Jour ${st.day} disponible à minuit</b> (dans ${untilMidnight()}). En attendant : l'onglet Exercices, Dialogue ou Alphabet.</div>`;
   h+='<div class="path">';
   for(let n=1;n<=NDAYS;n++){const d=dayInfo(n);
@@ -965,8 +1448,8 @@ function viewPath(){const off=[0,48,72,48,0,-48,-72,-48],lk=locked();
   $("#view").innerHTML=h;
   const c=$("#curnode");if(c)setTimeout(()=>c.scrollIntoView({block:"center"}),30)}
 
-const PR=[["hira","あ","Hiragana","Reconnaître et dessiner"],["kata","ア","Katakana","Reconnaître et dessiner"],["word","ねこ","Vocabulaire","Sens et écriture des mots"],["sent","です","Phrases","Phrases générées à partir de ce que tu sais"],["part","は","Particules","は, を, に, が, の…"],["mix","ぜんぶ","Grand mélange","Tout à la fois"]];
-const PK={hira:["hira","draw"],kata:["kata","draw"],word:["word"],sent:["sent"],part:["part"],mix:[...DAYK]};
+const PR=[["hira","あ","Hiragana","Reconnaître et dessiner"],["kata","ア","Katakana","Reconnaître et dessiner"],["word","ねこ","Vocabulaire","Sens et écriture des mots"],["sent","です","Phrases","Phrases générées à partir de ce que tu sais"],["part","は","Particules","は, を, に, が, の…"],["kanji","字","Kanji","Sens et lecture"],["listen","聞","Écoute","Comprendre à l'oral"],["speak","話","Oral","Parler au micro"],["mix","ぜんぶ","Grand mélange","Tout à la fois"]];
+const PK={kanji:["kanji"],listen:["listen"],speak:["speak"],hira:["hira","draw"],kata:["kata","draw"],word:["word"],sent:["sent"],part:["part"],mix:[...DAYK]};
 function viewPrac(){let h=`<h1>Entraînement libre</h1><p class="lead">Séries de 15 exercices, sans limite. Les phrases sont générées : jamais deux fois la même série. Par défaut, seulement ce que tu as déjà vu.</p><label class="tog"><input type="checkbox" id="pall" ${st.pall?"checked":""}> Inclure tout le contenu, même pas encore vu</label><div class="grid">`;
   PR.forEach(p=>h+=`<button class="card" data-act="prac" data-k="${p[0]}"><div class="big jp">${p[1]}</div><b>${esc(p[2])}</b><span>${esc(p[3])}</span></button>`);
   $("#view").innerHTML=h+"</div>"}
