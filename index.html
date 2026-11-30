@@ -167,6 +167,14 @@ h2.sec{font-size:15px;color:var(--mute);margin:24px 0 8px;text-align:center;font
 .mic,.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--btn);color:#fff;box-shadow:0 6px 0 var(--btnd);cursor:pointer;display:grid;place-items:center}
 .mic svg,.play svg{width:46px;height:46px}
 .mic.on{background:var(--red);box-shadow:0 6px 0 var(--redd)}
+.lexc{border-bottom:1px solid var(--line)}
+.lexh{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;padding:12px 2px;font-weight:800;font-size:15px;text-align:left;cursor:pointer;min-height:48px}
+.lexh small{color:var(--mute);font-weight:700}
+.lexl{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.lexl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 10px;background:var(--card);border-radius:10px;padding:8px 10px}
+.lexl li b{font-size:18px;font-weight:700}.lexl li small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.lexl li.unseen{opacity:.55}.lkj2{font-size:14px;color:var(--mute)}
+#lexq{margin:6px 0 10px}
 .chip.tg{border:0;cursor:pointer;color:var(--mute)}
 .chip.tg[aria-pressed=true]{color:var(--ink)}
 </style>
@@ -1288,14 +1296,113 @@ w:["こむぎこ|小麦粉|farine|f|food|mass","なまクリーム|生クリー�
 "オーブン||four|m|item|def","ボウル||saladier|m|item","あわだてき|泡立て器|fouet|m|item","かた|型|moule|m|item","マカロン||macarons|mp|food",
 "シュークリーム||chou à la crème|m|food|pl=choux à la crème","クロワッサン||croissant|m|food","タルト||tarte|f|food","プリン||flan|m|food","ロールケーキ||gâteau roulé|m|food|pl=gâteaux roulés",
 "どらやき||dorayakis|mp|food","もち|餅|mochis|mp|food","だんご|団子|dangos|mp|food","パンや|パン屋|boulangerie|f|place","ケーキや|ケーキ屋|pâtisserie|f|place"],
-v:["やく|焼く|u|food|cuire|cuis|cuis|cuit|a","まぜる|混ぜる|ru|food|mélanger|mélange|mélanges|mélangé|a"],
-p:["オーブン を ひゃくはちじゅう ど に します|Je mets le four à 180 degrés.","さとう は すこし だけ です|Juste un peu de sucre.","あまさ ひかえめ です|C'est peu sucré.","この ケーキ は じぶん で つくりました|J'ai fait ce gâteau moi-même."]}
+v:["やく|焼く|u|bake|cuire|cuis|cuis|cuit|a","まぜる|混ぜる|ru|mix|mélanger|mélange|mélanges|mélangé|a"],
+p:["オーブン を ひゃくはちじゅう ど に します|Je mets le four à 180 degrés.","さとう は すこし だけ です|Juste un peu de sucre.","あまさ ひかえめ です|C'est peu sucré.","この ケーキ は じぶん で つくりました|J'ai fait ce gâteau moi-même."]},
+{id:"anime",t:"Anime et manga",d:"Le vocabulaire des histoires : héros, combats, pouvoirs, écoles.",
+w:["キャラクター||personnage|m|x","せいゆう|声優|doubleur (voix)|m|person","まんがか|漫画家|mangaka|m|person","ヒーロー||héros|m|x","あくやく|悪役|méchant|m|x",
+"まほう|魔法|magie|f|x","けん|剣|épée|f|x","たたかい|戦い|combat|m|x","なかま|仲間|compagnons|mp|x","ゆめ|夢|rêve|m|x",
+"ちから|力|force, pouvoir|f|x","ぼうけん|冒険|aventure|f|x","せかい|世界|monde|m|x","ロボット||robot|m|x","ようかい|妖怪|yokai (esprit)|m|x",
+"にんじゃ|忍者|ninja|m|x","さむらい|侍|samouraï|m|x","せんぱい|先輩|senpai (aîné)|m|x","こうはい|後輩|kōhai (cadet)|m|x","つづき|続き|suite|f|x","さいしゅうかい|最終回|dernier épisode|m|x","エピソード||épisode|m|media"],
+p:["つづき が きに なります|J'ai hâte de voir la suite.","なかま を まもります|Je protège mes compagnons.","この アニメ は さいこう です|Cet anime est génial.","さいしゅうかい で ないちゃった|J'ai pleuré au dernier épisode. (familier)"]},
+{id:"tech",t:"Multimédia et informatique",d:"Téléphone, ordinateur, jeux, internet.",
+w:["タブレット||tablette|f|item,buy","イヤホン||écouteurs|mp|item,buy","ヘッドホン||casque audio|m|item,buy","スピーカー||enceinte|f|item,buy","カメラ||appareil photo|m|item,buy",
+"ゲームき|ゲーム機|console de jeux|f|item,buy","コントローラー||manette|f|item,buy","キーボード||clavier|m|item,buy","マウス||souris (ordinateur)|f|item,buy","プリンター||imprimante|f|item,buy",
+"がめん|画面|écran|m|x","じゅうでん|充電|recharge|f|x","アプリ||application|f|app","パスワード||mot de passe|m|x","インターネット||internet|m|x",
+"どうが|動画|vidéo|f|media,app","メッセージ||message|m|write","ファイル||fichier|m|app","ウイルス||virus|m|x","アカウント||compte|m|x"],
+v:["ダウンロードする|ダウンロードする|suru|app|télécharger|télécharge|télécharges|téléchargé|a"],
+p:["じゅうでん が きれ そう です|Je n'ai presque plus de batterie.","ワイファイ に つながりません|Je n'arrive pas à me connecter au wifi.","パスワード を わすれました|J'ai oublié mon mot de passe."]},
+{id:"maison",t:"La maison et les meubles",d:"Les pièces, les murs, les portes, les armoires et tous les meubles.",
+w:["リビング||salon|m|spot","しんしつ|寝室|chambre à coucher|f|spot","よくしつ|浴室|salle de bain|f|spot","ベランダ||balcon|m|spot","かべ|壁|mur|m|x",
+"ゆか|床|sol|m|x","てんじょう|天井|plafond|m|x","やね|屋根|toit|m|x","まど|窓|fenêtre|f|x","ドア||porte|f|x",
+"たんす|箪笥|commode|f|item","クローゼット||placard|m|item","ほんだな|本棚|bibliothèque (meuble)|f|item","つくえ|机|bureau (meuble)|m|item","ソファ||canapé|m|item",
+"カーテン||rideaux|mp|item","じゅうたん|絨毯|tapis|m|item","ひきだし|引き出し|tiroir|m|item","とだな|戸棚|armoire|f|item","おしいれ|押し入れ|placard japonais|m|x","かいだん|階段|escalier|m|spot"],
+p:["へや を かたづけます|Je range ma chambre.","ドア を しめて ください|Fermez la porte, s'il vous plaît.","まど を あけて も いい です か|Je peux ouvrir la fenêtre ?"]},
+{id:"appareils",t:"Les appareils de la maison",d:"Électroménager : allumer, éteindre, utiliser.",
+w:["せんたくき|洗濯機|machine à laver|f|item,buy,device|def","でんしレンジ|電子レンジ|micro-ondes|m|item,buy,device|def|pl=micro-ondes","そうじき|掃除機|aspirateur|m|item,buy,device|def","すいはんき|炊飯器|cuiseur à riz|m|item,buy,device|def","ドライヤー||sèche-cheveux|m|item,buy,device|def|pl=sèche-cheveux",
+"アイロン||fer à repasser|m|item,buy,device|def","ストーブ||chauffage|m|device|def","せんぷうき|扇風機|ventilateur|m|item,buy,device|def","でんきポット|電気ポット|bouilloire|f|item,buy,device|def","トースター||grille-pain|m|item,buy,device|def|pl=grille-pain",
+"れいぞうこ|冷蔵庫|frigo|m|item,device|def","クーラー||clim|f|device|def","コンセント||prise électrique|f|x","リモコン||télécommande|f|item","でんきゅう|電球|ampoule|f|item,buy"],
+v:["つける|つける|ru|device|allumer|allume|allumes|allumé|a","けす|消す|u|device|éteindre|éteins|éteins|éteint|a"],
+p:["でんき を けして ください|Éteignez la lumière, s'il vous plaît.","れいぞうこ が こわれました|Le frigo est cassé."]},
+{id:"vetements",t:"Les vêtements",d:"Habits, chaussures, accessoires, et comment dire qu'on les met.",
+w:["シャツ||chemise|f|buy,item,wear","ズボン||pantalon|m|buy,item,legs","スカート||jupe|f|buy,item,legs","ワンピース||robe|f|buy,item,wear","ジャケット||veste|f|buy,item,wear",
+"コート||manteau|m|buy,item,wear|pl=manteaux","セーター||pull|m|buy,item,wear","くつした|靴下|chaussettes|fp|buy,item,legs","したぎ|下着|sous-vêtements|mp|buy,item","ベルト||ceinture|f|buy,item",
+"ネクタイ||cravate|f|buy,item","スニーカー||baskets|fp|buy,item,legs","サンダル||sandales|fp|buy,item,legs","てぶくろ|手袋|gants|mp|buy,item","ゆかた|浴衣|yukata|m|buy,item,wear",
+"きもの|着物|kimono|m|buy,item,wear","パジャマ||pyjama|m|buy,item,wear","ポケット||poche|f|x"],
+v:["きる|着る|ru|wear|mettre|mets|mets|mis|a","はく|履く|u|legs|mettre|mets|mets|mis|a"],
+p:["しちゃく して も いい です か|Je peux l'essayer ?","もっと おおきい サイズ は あります か|Vous avez plus grand ?","にあって います よ|Ça te va bien !"]},
+{id:"sport",t:"Le sport",d:"Sports, matchs et arts martiaux.",
+w:["バスケットボール||basket|m|act|mass","バレーボール||volley|m|act|mass","じゅうどう|柔道|judo|m|act|mass","からて|空手|karaté|m|act|mass","けんどう|剣道|kendo|m|act|mass",
+"すもう|相撲|sumo|m|act|mass","ボクシング||boxe|f|act|mass","スキー||ski|m|act|mass","スノーボード||snowboard|m|act|mass","サーフィン||surf|m|act|mass",
+"ゴルフ||golf|m|act|mass","マラソン||marathon|m|x","しあい|試合|match|m|x","チーム||équipe|f|x","せんしゅ|選手|joueur|m|person","ゴール||but|m|x","きんにく|筋肉|muscles|mp|x"],
+p:["どっち が かちました か|Qui a gagné ?","しあい は なんじ から です か|Le match commence à quelle heure ?","まけました|On a perdu."]},
+{id:"musique",t:"La musique",d:"Instruments, genres, chanteurs, concerts.",
+w:["かしゅ|歌手|chanteur|m|person","バンド||groupe de musique|m|x","きょく|曲|morceau|m|listen","ドラム||batterie|f|act,instr|mass","バイオリン||violon|m|act,instr|mass",
+"ベース||basse|f|act,instr|mass","ギター||guitare|f|act,instr|mass","ピアノ||piano|m|act,instr|mass","マイク||micro|m|item","コンサート||concert|m|x",
+"かし|歌詞|paroles|fp|x","リズム||rythme|m|x","メロディー||mélodie|f|x","ロック||rock|m|listen|mass","ジャズ||jazz|m|listen|mass","クラシック||musique classique|f|listen|mass"],
+v:["ひく|弾く|u|instr|jouer|joue|joues|joué|a"],
+p:["どんな おんがく を ききます か|Tu écoutes quel genre de musique ?","この きょく、 いい ね|Ce morceau est cool !"]},
+{id:"metiers",t:"Les métiers",d:"Métiers, travail, salaire, entretien d'embauche.",tp:["become","iamjob"],
+w:["けいさつかん|警察官|policier|m|person,job","しょうぼうし|消防士|pompier|m|person,job","べんごし|弁護士|avocat|m|person,job","エンジニア||ingénieur|m|person,job","プログラマー||programmeur|m|person,job",
+"コック||cuisinier|m|person,job","パティシエ||pâtissier|m|person,job","パンやさん|パン屋さん|boulanger|m|person,job","うんてんしゅ|運転手|chauffeur|m|person,job","デザイナー||designer|m|person,job",
+"びようし|美容師|coiffeur|m|person,job","のうか|農家|agriculteur|m|person,job","しゃちょう|社長|patron|m|person,job","いしゃ|医者|médecin|m|person,job","かんごし|看護師|infirmier|m|person,job",
+"アルバイト||petit boulot|m|x","きゅうりょう|給料|salaire|m|x","めんせつ|面接|entretien d'embauche|m|x","じえいぎょう|自営業|indépendant|m|x"],
+p:["おしごと は なん です か|Vous faites quoi comme métier ?","じぶん の みせ を もって います|J'ai mon propre commerce."]},
+{id:"animaux",t:"Les animaux",d:"Animaux sauvages, de la mer, insectes et animaux de compagnie.",
+w:["ライオン||lion|m|animal","ぞう|象|éléphant|m|animal","きりん||girafe|f|animal","パンダ||panda|m|animal","とら|虎|tigre|m|animal",
+"きつね|狐|renard|m|animal","たぬき||tanuki|m|animal","ねずみ||souris (animal)|f|animal","へび|蛇|serpent|m|animal","かえる||grenouille|f|animal",
+"いるか||dauphin|m|animal","くじら||baleine|f|animal","かめ|亀|tortue|f|animal","はち|蜂|abeille|f|animal","ちょう|蝶|papillon|m|animal","ペット||animal de compagnie|m|x","えさ||nourriture pour animaux|f|x"],
+p:["ペット を かって います か|Tu as un animal de compagnie ?","いぬ を かって います|J'ai un chien."]},
+{id:"corps",t:"Le corps (complet)",d:"Toutes les parties du corps, pour le médecin et le quotidien.",
+w:["かた|肩|épaule|f|x","うで|腕|bras|m|x","ひじ|肘|coude|m|x","ひざ|膝|genou|m|x","むね|胸|poitrine|f|x",
+"はな|鼻|nez|m|x","ほね|骨|os|m|x","ち|血|sang|m|x","はだ|肌|peau|f|x","つめ|爪|ongle|m|x",
+"くび|首|cou|m|x","おしり|お尻|fesses|fp|x","こし|腰|bas du dos|m|x","かかと||talon|m|x","まゆげ|眉毛|sourcils|mp|x"],
+p:["かた が こって います|J'ai les épaules raides.","ひざ が いたい です|J'ai mal au genou."]},
+{id:"ville",t:"Les bâtiments de la ville",d:"Mairie, commissariat, piscine, parc d'attractions…",
+w:["しやくしょ|市役所|mairie|f|place","けいさつしょ|警察署|commissariat|m|place","しょうぼうしょ|消防署|caserne de pompiers|f|place","たいしかん|大使館|ambassade|f|place","はくぶつかん|博物館|musée d'histoire|m|place,stop",
+"スタジアム||stade|m|place,stop","プール||piscine|f|place","ジム||salle de sport|f|place","びよういん|美容院|salon de coiffure|m|place","ほんや|本屋|librairie|f|place",
+"はなや|花屋|fleuriste|m|place","やっきょく|薬局|pharmacie|f|place","こうじょう|工場|usine|f|place","ゆうえんち|遊園地|parc d'attractions|m|place,stop","すいぞくかん|水族館|aquarium|m|place,stop","ぎんこう|銀行|banque|f|place"],
+p:["フランス たいしかん は どこ です か|Où est l'ambassade de France ?","この ちかく に やっきょく は あります か|Il y a une pharmacie près d'ici ?"]},
+{id:"meteo",t:"Météo et nature (complet)",d:"Orages, séismes, saisons et paysages.",
+w:["かみなり|雷|tonnerre|m|x","たいふう|台風|typhon|m|x","じしん|地震|tremblement de terre|m|x","きり|霧|brouillard|m|x","にじ|虹|arc-en-ciel|m|x",
+"おんど|温度|température|f|x","しつど|湿度|humidité|f|x","なみ|波|vague|f|x","すな|砂|sable|m|x","いわ|岩|rocher|m|x",
+"はっぱ|葉っぱ|feuille (d'arbre)|f|x","くも|雲|nuage|m|x","こうよう|紅葉|feuillages d'automne|mp|x","ゆうひ|夕日|coucher de soleil|m|x","てんきよほう|天気予報|météo (prévisions)|f|x"],
+p:["じしん です|C'est un tremblement de terre !","あした は たいふう が きます|Un typhon arrive demain.","むしあつい です ね|Il fait lourd, hein."]},
+{id:"emotions",t:"Émotions et caractère",d:"Décrire ce qu'on ressent et comment sont les gens.",
+w:["くやしい|悔しい|frustré|x","なつかしい|懐かしい|nostalgique|x","しあわせ|幸せ|heureux|x","ふあん|不安|anxieux|x","きんちょう|緊張|stress, trac|x",
+"まじめ|真面目|sérieux|x","おとなしい||calme (personne)|x","わがまま||capricieux|x","けち||radin|x","あたまがいい|頭がいい|intelligent|x",
+"ずるい||injuste, tricheur|x","やさしい|優しい|gentil|x","こわい|怖い|effrayant|x","うらやましい|羨ましい|jaloux (envieux)|x","おこる|怒る|se fâcher|x"],
+p:["ちょっと きんちょう して います|Je suis un peu stressé(e).","うらやましい な|Je t'envie !","おこらないで|Ne te fâche pas."]},
+{id:"cuisine",t:"La cuisine",d:"Ustensiles, goûts et façons de cuisiner.",
+w:["なべ|鍋|casserole|f|item,buy","フライパン||poêle|f|item,buy","ほうちょう|包丁|couteau de cuisine|m|item,buy|pl=couteaux de cuisine","まないた|まな板|planche à découper|f|item,buy","コンロ||plaque de cuisson|f|item",
+"れいとうこ|冷凍庫|congélateur|m|item","レシピ||recette|f|x","ざいりょう|材料|ingrédients|mp|x","あじ|味|goût|m|x","しょっぱい||salé|x",
+"すっぱい||acide|x","にがい|苦い|amer|x","パスタ||pâtes|fp|food","スパゲッティ||spaghettis|mp|food","ソース||sauce|f|food|mass"],
+v:["きる|切る|u|cook|couper|coupe|coupes|coupé|a","にる|煮る|ru|cook|mijoter|mijote|mijotes|mijoté|a","あげる|揚げる|ru|cook|faire frire|fais frire|fais frire|fait frire|a","ゆでる|茹でる|ru|boil|faire cuire|fais cuire|fais cuire|fait cuire|a"],
+p:["あじみ して ください|Goûte, s'il te plaît.","しお を すこし いれます|J'ajoute un peu de sel."]},
+{id:"voyage2",t:"L'avion et les voyages",d:"Aéroport, vols, retards, bagages, location.",
+w:["びん|便|vol|m|x","ゲート||porte d'embarquement|f|spot","とうちゃく|到着|arrivée|f|x","しゅっぱつ|出発|départ|m|x","おくれ|遅れ|retard|m|x",
+"ふね|船|bateau|m|transport","フェリー||ferry|m|transport,line","トラック||camion|m|transport","レンタカー||voiture de location|f|transport","ターミナル||terminal|m|spot",
+"ざせき|座席|place assise|f|x","まどがわ|窓側|côté fenêtre|m|x","つうろがわ|通路側|côté couloir|m|x","ぜいかん|税関|douane|f|spot","にゅうこく|入国|entrée dans le pays|f|x"],
+p:["まどがわ の せき を おねがい します|Une place côté fenêtre, s'il vous plaît.","びん が おくれて います|Le vol est en retard.","にもつ が でて きません|Mes bagages ne sont pas arrivés."]},
+{id:"jeux",t:"Les jeux vidéo",d:"Le vocabulaire des joueurs, en ligne et entre amis.",
+w:["レベル||niveau|m|x","ボス||boss|m|x","キャラ||perso|m|x","アイテム||objet (de jeu)|m|x","ステージ||stage|m|x",
+"クリア||réussi (terminé)|x","セーブ||sauvegarde|f|x","ガチャ||gacha|m|x","オンライン||en ligne|x","ランク||rang|m|x",
+"プレイヤー||joueur|m|person","ミッション||mission|f|x","スキル||compétence|f|x","ギルド||guilde|f|x","ログイン||connexion|f|x","ゲーム||jeu vidéo|m|x"],
+p:["いっしょ に ゲーム しよう|On joue ensemble ? (familier)","ボス に まけた|J'ai perdu contre le boss. (familier)","レベル が あがった|J'ai monté de niveau ! (familier)"]}
+
 ];
+/* étiquettes de cuisine pour que les phrases générées aient du sens */
+const CT={cook:"さかな とりにく ぎゅうにく ぶたにく にく やさい たまご じゃがいも にんじん たまねぎ キャベツ なす ピーマン ブロッコリー だいこん かぼちゃ ほうれんそう まめ とうふ えび まぐろ",
+  boil:"たまご じゃがいも パスタ スパゲッティ うどん そば ブロッコリー まめ ほうれんそう",
+  mix:"こむぎこ さとう バター たまご なまクリーム チョコレート バニラ ベーキングパウダー",
+  bake:"ケーキ クッキー パン タルト クロワッサン ピザ さかな にく ロールケーキ シュークリーム マカロン"};
+function tagCook(){Object.entries(CT).forEach(([tag,ks])=>ks.split(" ").forEach(k=>NOUNS.filter(n=>n.k===k).forEach(n=>n.tags.add(tag))))}
 /* modèles propres aux thèmes */
 const agr=(n,m)=>isPl(n)?(isF(n)?m+"es":m+"s"):isF(n)?m+"e":m;
 Object.assign(TPL,{
 cinema:{pat:"えいがかん で 〜 を みました",pf:"J'ai vu 〜 au cinéma.",gen:c=>{const ns=c.n("film");if(!ns.length)return null;const n=rnd(ns);return{j:["えいがかん","で",n.k,"を","みました"],fr:`J'ai vu ${art(n,"obj")} au cinéma.`}}},
 broken:{pat:"〜 が こわれました",pf:"〜 est cassé(e).",gen:c=>{const ns=c.n("car","vehicle");if(!ns.length)return null;const n=rnd(ns);return{j:[n.k,"が","こわれました"],fr:cap(art(n,"def"))+(isPl(n)?" sont ":" est ")+agr(n,"cassé")+"."}}},
+become:{pat:"〜 に なりたい です",pf:"Je veux devenir 〜.",gen:c=>{const ns=c.n("job");if(!ns.length)return null;const n=rnd(ns);return{j:[n.k,"に","なりたい","です"],fr:`Je veux devenir ${n.fr}.`}}},
+iamjob:{pat:"わたし は 〜 です (métier)",pf:"Je suis 〜.",gen:c=>{const ns=c.n("job");if(!ns.length)return null;const n=rnd(ns);return{j:["わたし","は",n.k,"です"],fr:`Je suis ${n.fr}.`}}},
 hen:{pat:"〜 の ちょうし が わるい です",pf:"〜 ne marche pas bien.",gen:c=>{const ns=c.n("car","vehicle");if(!ns.length)return null;const n=rnd(ns);return{j:[n.k,"の","ちょうし","が","わるい","です"],fr:cap(art(n,"def"))+(isPl(n)?" ne marchent pas bien.":" ne marche pas bien.")}}}
 });
 const TH_U=NDAYS+1;
@@ -1320,6 +1427,8 @@ function genTheme(T,li){const intro=new Set;
     partOf(Ls.tp,[1],b).forEach(id=>{intro.add(id);const ex=genTpl(makeCtx(TH_U,intro),[id],20);out.push({kind:"learn",head:"Nouveau modèle de phrase",pat:TPL[id].pat,pf:TPL[id].pf,sent:ex,say:ex?sayS(ex):""})});
     out.push(...genSession({day:TH_U,n:10,kinds,intro,newU:TH_U}))}
   return out}
+
+tagCook();
 
 /* ================= APPLI (DOM) ================= */
 const $=s=>document.querySelector(s);
@@ -1523,6 +1632,7 @@ function viewPath(){const off=[0,48,72,48,0,-48,-72,-48],lk=locked();
 const PR=[["hira","あ","Hiragana","Reconnaître et dessiner"],["kata","ア","Katakana","Reconnaître et dessiner"],["word","ねこ","Vocabulaire","Sens et écriture des mots"],["sent","です","Phrases","Phrases générées à partir de ce que tu sais"],["part","は","Particules","は, を, に, が, の…"],["kanji","字","Kanji","Sens et lecture"],["listen","聞","Écoute","Comprendre à l'oral"],["speak","話","Oral","Parler au micro"],["mix","ぜんぶ","Grand mélange","Tout à la fois"]];
 const PK={kanji:["kanji"],listen:["listen"],speak:["speak"],hira:["hira","draw"],kata:["kata","draw"],word:["word"],sent:["sent"],part:["part"],mix:[...DAYK]};
 function viewPrac(){let h=`<h1>Entraînement libre</h1><p class="lead">Séries de 15 exercices, sans limite. Les phrases sont générées : jamais deux fois la même série. Par défaut, seulement ce que tu as déjà vu.</p><label class="tog"><input type="checkbox" id="pall" ${st.pall?"checked":""}> Inclure tout le contenu, même pas encore vu</label><div class="grid">`;
+  h+=`<button class="card" data-act="lex" style="grid-column:1/-1"><div class="big jp">辞書</div><b>Lexique</b><span>Tous les mots de l'appli rangés par catégorie, avec recherche. Touche un mot pour l'entendre.</span></button>`;
   h+=`<button class="card" data-act="errs" style="grid-column:1/-1;border-color:var(--red)"><div class="big">${st.err.length}</div><b>Mes erreurs</b><span>${st.err.length?"Les exercices que tu as ratés, à refaire. Ils disparaissent de la liste quand tu les réussis.":"Aucune erreur à revoir pour l'instant."}</span></button>`;
   PR.forEach(p=>h+=`<button class="card" data-act="prac" data-k="${p[0]}"><div class="big jp">${p[1]}</div><b>${esc(p[2])}</b><span>${esc(p[3])}</span></button>`);
   $("#view").innerHTML=h+"</div>"}
@@ -1583,6 +1693,24 @@ async function aiTurn(userMsg){if(!AIS){toast("L'IA n'est pas disponible ici.");
     if(r.ok===false)return endChat(note||"Ta réponse n'a pas été comprise.");gain()}
   addFriend(String(r.reply||"…"),String(r.reply_fr||""));renderChat()}
 
+/* ---- lexique ---- */
+function lexCats(){const cats=[];const add=(t,ws)=>{if(ws.length)cats.push({t,ws})};
+  UNITS.forEach(U=>add("Jour "+U.d+" · "+U.t,U.items.filter(x=>x.cat==="word")));
+  VOCAB2.forEach(T=>add(T.t+" (parcours)",WORDS.filter(w=>w.theme===T.t&&w.u<=NDAYS)));
+  add("Verbes et adjectifs (parcours)",WORDS.filter(w=>(w.verb||w.adj)&&w.u<=NDAYS&&!UNITS.some(U=>U.d===w.u&&U.items.includes(w))));
+  THEMES.forEach(T=>add("Thème · "+T.t,T.lessons.flatMap(L=>L.w)));
+  cats.push({t:"Kanji",kj:true,ws:KANJI});return cats}
+function viewLex(){const cats=lexCats(),tot=cats.reduce((s,c)=>s+c.ws.length,0),seen=x=>x.u<st.day;
+  const row=w=>w.ch?`<li class="say ${seen(w)?"":"unseen"}" data-say="${esc(w.exr)}"><b class="jp">${esc(w.ch)}</b><span>${esc(w.m)}</span><small class="jp">${esc(w.ex)} · ${esc(w.exr)}</small></li>`
+    :`<li class="say ${seen(w)?"":"unseen"}" data-say="${esc(w.k)}" data-q="${esc((w.k+" "+(w.kj||"")+" "+w.r+" "+(w.label||w.fr)).toLowerCase())}"><b class="jp">${esc(w.k)}${w.kj&&w.kj!==w.k?` <span class="lkj2">${esc(w.kj)}</span>`:""}</b><span>${esc(w.verb?w.fr+" (verbe)":(w.label||w.fr))}</span><small>${esc(w.r)}</small></li>`;
+  $("#view").innerHTML=`<h1>Lexique</h1><p class="lead">${tot} entrées en ${cats.length} catégories. En gris : pas encore vu dans le parcours. Touche un mot pour l'entendre.</p>
+  <input class="inp" id="lexq" type="search" placeholder="Chercher (français, rōmaji ou japonais)…" aria-label="Chercher un mot" autocomplete="off">
+  <div id="lexres"></div><div id="lexcats">${cats.map(c=>`<div class="lexc"><button class="lexh" data-act="lexcat" aria-expanded="false"><span>${esc(c.t)}</span><small>${c.ws.length}</small></button><ul class="lexl" hidden>${c.ws.map(row).join("")}</ul></div>`).join("")}</div>`;
+  const all=WORDS.slice();$("#lexq").oninput=e=>{const q=e.target.value.trim().toLowerCase();const R=$("#lexres"),C=$("#lexcats");
+    if(!q){R.innerHTML="";C.hidden=false;return}C.hidden=true;const n=norm(q);
+    const hits=all.filter(w=>{const s=(w.k+" "+(w.kj||"")+" "+w.r+" "+(w.label||w.fr)).toLowerCase();return s.includes(q)||(n&&norm(w.r).includes(n))}).filter((w,i,arr)=>arr.findIndex(y=>y.k===w.k&&(y.label||y.fr)===(w.label||w.fr))===i).slice(0,80);
+    R.innerHTML=hits.length?`<ul class="lexl">${hits.map(row).join("")}</ul>`:'<p class="lead">Aucun mot trouvé.</p>'}}
+
 /* ---- alphabet ---- */
 const A={s:"h",mode:"guide",dak:false,cur:null,ok:0,n:0,done:false,pad:null};
 const abcPool=()=>KANA.filter(k=>k.s===A.s&&!k.combo&&(A.dak||!k.d));
@@ -1604,6 +1732,8 @@ document.addEventListener("click",e=>{const sp=e.target.closest("[data-say]");if
   if(a==="tab")show(b.dataset.tab);
   else if(a==="day"){const n=+b.dataset.n;if(n===st.day&&locked())return toast("Ce jour se débloque à minuit.");startSession(genDay(n),{day:n,blocks:true})}
   else if(a==="prac")startPrac(b.dataset.k);
+  else if(a==="lex")viewLex();
+  else if(a==="lexcat"){const s=b.nextElementSibling;s.hidden=!s.hidden;b.setAttribute("aria-expanded",String(!s.hidden))}
   else if(a==="theme"){const T=THEMES.find(x=>x.id===b.dataset.id),i=+b.dataset.i;if(T)startSession(genTheme(T,i),{theme:T.id,li:i,blocks:true})}
   else if(a==="errs"){if(!st.err.length)return toast("Aucune erreur à revoir : bravo !");startSession(shuffle(st.err).slice(0,15),{})}
   else if(a==="cstart")cstart(b.dataset.m);
