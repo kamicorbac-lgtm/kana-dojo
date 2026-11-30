@@ -1258,13 +1258,76 @@ const checkA=(q,ans,day)=>q.src.t(norm(ans),day);
 
 buildSPK();
 
+/* ================= THÈMES (après le jour 300) =================
+   Mot : "kana|kanji|français|genre|tags|options" (option name = nom propre, sans article)
+   Verbe : "dico|kanji|groupe|objets|infinitif|je|tu|participe|aux" */
+const THEMES=[
+{id:"cine",t:"Le cinéma",d:"Genres de films, acteurs, aller au cinéma, quelques films célèbres.",tp:["cinema"],
+w:["アクションえいが|アクション映画|film d'action|m|media,film|pl=films d'action","ぼうけんえいが|冒険映画|film d'aventure|m|media,film|pl=films d'aventure","ホラーえいが|ホラー映画|film d'horreur|m|media,film|pl=films d'horreur","コメディ||comédie|f|media,film",
+"れんあいえいが|恋愛映画|film romantique|m|media,film|pl=films romantiques","アニメえいが|アニメ映画|film d'animation|m|media,film|pl=films d'animation","ドキュメンタリー||documentaire|m|media,film","サスペンス||thriller|m|media,film",
+"ミュージカル||comédie musicale|f|media,film|pl=comédies musicales","はいゆう|俳優|acteur|m|person","じょゆう|女優|actrice|f|person","かんとく|監督|réalisateur|m|person",
+"しゅじんこう|主人公|héros (personnage principal)|m|x","ストーリー||histoire (scénario)|f|x","じまく|字幕|sous-titres|mp|x","ふきかえ|吹き替え|doublage|m|x",
+"チケット||billet de cinéma|m|buy,item","ポップコーン||pop-corn|m|food|mass","スクリーン||écran|m|x","よこく|予告|bande-annonce|f|media",
+"となりのトトロ||Mon voisin Totoro|m|media,film|name","せんとちひろのかみかくし|千と千尋の神隠し|Le Voyage de Chihiro|m|media,film|name","ゴジラ||Godzilla|m|media,film|name","にんき|人気|populaire|x"],
+p:["すきな えいが は なん です か|C'est quoi ton film préféré ?","すきな はいゆう は だれ です か|C'est qui ton acteur préféré ?","じまく で みたい です|Je veux le voir en version sous-titrée.","この えいが は とても こわかった です|Ce film faisait très peur.","さいご が よかった です|La fin était bien."]},
+{id:"fruits",t:"Fruits et légumes",d:"Tous les fruits et légumes courants, au marché et en cuisine.",
+w:["メロン||melon|m|food","なし|梨|poire|f|food","さくらんぼ||cerises|fp|food","レモン||citron|m|food","オレンジ||orange|f|food","パイナップル||ananas|m|food|pl=ananas",
+"キウイ||kiwi|m|food","マンゴー||mangue|f|food","かき|柿|kaki|m|food","ゆず|柚子|yuzu|m|food","きゅうり||concombre|m|food","なす||aubergine|f|food",
+"ピーマン||poivron|m|food","キャベツ||chou|m|food|pl=choux","レタス||laitue|f|food","ほうれんそう||épinards|mp|food","だいこん|大根|radis japonais|m|food","かぼちゃ||potiron|m|food",
+"とうもろこし||maïs|m|food|mass","ブロッコリー||brocoli|m|food","ねぎ||poireau|m|food|pl=poireaux","しょうが|生姜|gingembre|m|food|mass","にんにく||ail|m|food|mass","まめ|豆|haricots|mp|food","アボカド||avocat|m|food"],
+p:["しゅん の くだもの は なん です か|Quel est le fruit de saison ?","この りんご は あまい です ね|Cette pomme est sucrée, hein.","やさい が すき です か|Tu aimes les légumes ?","ひとつ いくら です か|C'est combien la pièce ?"]},
+{id:"car",t:"La voiture et la moto",d:"Les pièces, les pannes, le garage : pour parler mécanique.",tp:["broken","hen"],
+w:["くるま|車|voiture|f|vehicle|def","バイク||moto|f|vehicle|def","エンジン||moteur|m|car|def","タイヤ||pneu|m|car|def","ブレーキ||freins|mp|car|def","ハンドル||volant|m|car|def",
+"バッテリー||batterie|f|car|def","タイミングベルト||courroie de distribution|f|car|def","オイル||huile|f|car|def","ガソリン||essence|f|x","ミラー||rétroviseur|m|car|def","ライト||phares|mp|car|def",
+"ワイパー||essuie-glaces|mp|car|def","マフラー||pot d'échappement|m|car|def","クラッチ||embrayage|m|car|def","シートベルト||ceinture de sécurité|f|car|def","トランク||coffre|m|car|def","チェーン||chaîne|f|car|def",
+"ヘルメット||casque|m|buy,item","しゅうりこうじょう|修理工場|garage|m|place","ガソリンスタンド||station-service|f|place","めんきょ|免許|permis de conduire|m|x","パンク||crevaison|f|x","じこ|事故|accident|m|x"],
+v:["なおす|直す|u|car,vehicle|réparer|répare|répares|réparé|a","こうかんする|交換する|suru|car|changer|change|changes|changé|a","うんてんする|運転する|suru|vehicle|conduire|conduis|conduis|conduit|a","とめる|止める|ru|vehicle|garer|gare|gares|garé|a"],
+p:["ガソリン を まんたん で おねがい します|Le plein d'essence, s'il vous plaît.","くるま が うごきません|La voiture ne démarre pas.","タイヤ が パンク しました|J'ai crevé un pneu.","しゅうり に どのくらい かかります か|La réparation va prendre combien de temps ?","いくら かかります か|Ça va coûter combien ?"]},
+{id:"patis",t:"Pâtisserie et boulangerie",d:"Ingrédients, ustensiles, recettes et gâteaux.",
+w:["こむぎこ|小麦粉|farine|f|food|mass","なまクリーム|生クリーム|crème fraîche|f|food|mass","バニラ||vanille|f|food|mass","ベーキングパウダー||levure chimique|f|food|mass","アーモンド||amandes|fp|food",
+"オーブン||four|m|item|def","ボウル||saladier|m|item","あわだてき|泡立て器|fouet|m|item","かた|型|moule|m|item","マカロン||macarons|mp|food",
+"シュークリーム||chou à la crème|m|food|pl=choux à la crème","クロワッサン||croissant|m|food","タルト||tarte|f|food","プリン||flan|m|food","ロールケーキ||gâteau roulé|m|food|pl=gâteaux roulés",
+"どらやき||dorayakis|mp|food","もち|餅|mochis|mp|food","だんご|団子|dangos|mp|food","パンや|パン屋|boulangerie|f|place","ケーキや|ケーキ屋|pâtisserie|f|place"],
+v:["やく|焼く|u|food|cuire|cuis|cuis|cuit|a","まぜる|混ぜる|ru|food|mélanger|mélange|mélanges|mélangé|a"],
+p:["オーブン を ひゃくはちじゅう ど に します|Je mets le four à 180 degrés.","さとう は すこし だけ です|Juste un peu de sucre.","あまさ ひかえめ です|C'est peu sucré.","この ケーキ は じぶん で つくりました|J'ai fait ce gâteau moi-même."]}
+];
+/* modèles propres aux thèmes */
+const agr=(n,m)=>isPl(n)?(isF(n)?m+"es":m+"s"):isF(n)?m+"e":m;
+Object.assign(TPL,{
+cinema:{pat:"えいがかん で 〜 を みました",pf:"J'ai vu 〜 au cinéma.",gen:c=>{const ns=c.n("film");if(!ns.length)return null;const n=rnd(ns);return{j:["えいがかん","で",n.k,"を","みました"],fr:`J'ai vu ${art(n,"obj")} au cinéma.`}}},
+broken:{pat:"〜 が こわれました",pf:"〜 est cassé(e).",gen:c=>{const ns=c.n("car","vehicle");if(!ns.length)return null;const n=rnd(ns);return{j:[n.k,"が","こわれました"],fr:cap(art(n,"def"))+(isPl(n)?" sont ":" est ")+agr(n,"cassé")+"."}}},
+hen:{pat:"〜 の ちょうし が わるい です",pf:"〜 ne marche pas bien.",gen:c=>{const ns=c.n("car","vehicle");if(!ns.length)return null;const n=rnd(ns);return{j:[n.k,"の","ちょうし","が","わるい","です"],fr:cap(art(n,"def"))+(isPl(n)?" ne marchent pas bien.":" ne marche pas bien.")}}}
+});
+const TH_U=NDAYS+1;
+THEMES.forEach(T=>{const W=[],V=[],P=[];
+  T.w.forEach(s=>{const[k,kj,fr,g,tags,...o]=s.split("|");const w={cat:"word",k,kj:kj||KJ[k]||"",label:fr,fr:fr.replace(/\s*\([^)]*\)/g,"").trim(),g,u:TH_U,r:toR(k),noun:g!=="x",tags:new Set((tags||"").split(",").filter(t=>t&&t!=="x")),mass:o.includes("mass"),def:o.includes("def"),city:o.includes("name"),theme:T.t};
+    const pl=o.find(x=>x.startsWith("pl="));if(pl)w.pl=pl.slice(3);WORDS.push(w);if(w.noun)NOUNS.push(w);if(w.kj)addS(w.k,w.kj);W.push(w)});
+  (T.v||[]).forEach(s=>{const[d,kj,g,obj,inf,p1,p2,pp,aux]=s.split("|");const c=conj(d,g);VKJ[d]=kj;
+    const v={cat:"word",verb:true,k:c.masu,dict:d,kj:kjForm(d,kj,c.masu),fr:inf,label:inf,u:TH_U,r:toR(c.masu),obj:new Set(obj.split(",")),inf,p1,p2,pp,aux,c};
+    VERBS.push(v);WORDS.push(v);Object.values(c).forEach(f=>addS(f,kjForm(d,kj,f)));V.push(v)});
+  (T.p||[]).forEach(s=>{const[j,fr]=s.split("|");const t=j.split(" ");P.push({cat:"sent",j:t,r:t.map(toR),fr,u:TH_U,key:"p"+fr})});
+  PHRASES.push(...P);(T.tp||[]).forEach(id=>{TPLU[id]=TH_U});
+  const all=[...W,...V],n=Math.max(1,Math.round(all.length/8));T.lessons=[];
+  for(let i=0;i<n;i++){const ws=all.slice(Math.round(all.length*i/n),Math.round(all.length*(i+1)/n));
+    T.lessons.push({w:ws,p:P.slice(Math.round(P.length*i/n),Math.round(P.length*(i+1)/n)),tp:i===Math.min(1,n-1)?(T.tp||[]):[]})}});
+function genTheme(T,li){const intro=new Set;
+  T.lessons.slice(0,li).forEach(L=>{L.w.forEach(x=>intro.add(x));L.p.forEach(x=>intro.add(x));L.tp.forEach(id=>intro.add(id))});
+  const Ls=T.lessons[li],out=[{kind:"learn",head:"Thème : "+T.t,title:"Leçon "+(li+1)+" sur "+T.lessons.length,text:T.d+" Tu connais déjà toute la grammaire : les nouveaux mots arrivent directement dans des phrases."}];
+  const kinds=new Set(["word","sent","listen","speak","part"]);
+  for(let b=0;b<3;b++){
+    partOf(Ls.w,[0,1],b).forEach(w=>{intro.add(w);out.push({kind:"learn",head:w.verb?"Nouveau verbe":"Nouveau mot",big:w.k,kj:w.kj,rom:w.r,fr:w.verb?w.fr+" — forme du dictionnaire : "+w.dict:w.label,say:w.k})});
+    partOf(Ls.p,[1,2],b).forEach(p=>{intro.add(p);out.push({kind:"learn",head:"Nouvelle phrase",sent:p,say:sayS(p)})});
+    partOf(Ls.tp,[1],b).forEach(id=>{intro.add(id);const ex=genTpl(makeCtx(TH_U,intro),[id],20);out.push({kind:"learn",head:"Nouveau modèle de phrase",pat:TPL[id].pat,pf:TPL[id].pf,sent:ex,say:ex?sayS(ex):""})});
+    out.push(...genSession({day:TH_U,n:10,kinds,intro,newU:TH_U}))}
+  return out}
+
 /* ================= APPLI (DOM) ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---- sauvegarde ---- */
 const KEY="kanadojo-v2";
-let st={day:1,avail:"",xp:0,last:"",streak:0,best:0,bestAI:0,pall:false,sound:true,err:[]};
+let st={day:1,avail:"",xp:0,last:"",streak:0,best:0,bestAI:0,pall:false,sound:true,err:[],th:{}};
 try{const old=JSON.parse(localStorage.getItem("kanadojo-v1")||"null");if(old)["xp","last","streak","best"].forEach(k=>{if(old[k]!=null)st[k]=old[k]})}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -1426,9 +1489,10 @@ function pauseScr(){L.state="pause";const b=Math.round(L.ok/10);bar();
   $("#lbody").innerHTML=`<div class="end"><div class="stamp">${b}/${NB}</div><h1>Bloc ${b} terminé</h1><p class="lead">Fais une pause si tu veux. La leçon reprend exactement ici.</p></div>`;
   const F=$("#lfoot");F.className="lfoot";F.innerHTML='<div><button class="btn" id="cont">Continuer</button></div>';$("#cont").onclick=next}
 function finish(){const m=L.meta;let msg="";L.state="done";
+  if(m.theme){st.th=st.th||{};st.th[m.theme]=Math.max(st.th[m.theme]||0,m.li+1);msg="Thème « "+THEMES.find(T=>T.id===m.theme).t+" » : leçon "+(m.li+1)+" terminée."}
   if(m.day&&m.day===st.day&&st.day<=NDAYS){st.day++;st.avail=dstr(1);msg=st.day<=NDAYS?"Le jour "+st.day+" se débloque à minuit.":"Tu as terminé les 300 jours !"}
   bump();save();hdr();const acc=Math.round(100*L.ok/Math.max(1,L.ok+L.wrong));$("#lbar").style.width="100%";tone(true);
-  $("#lbody").innerHTML=`<div class="end"><div class="stamp jp">よし</div><h1>${m.day?"Jour "+m.day+" terminé !":"Série terminée !"}</h1><p class="lead">${esc(msg)}</p><div class="stats"><div><b>${L.ok*2}</b><span>XP gagnés</span></div><div><b>${acc} %</b><span>Précision</span></div><div><b>${streakNow()}</b><span>Jours d'affilée</span></div></div></div>`;
+  $("#lbody").innerHTML=`<div class="end"><div class="stamp jp">よし</div><h1>${m.day?"Jour "+m.day+" terminé !":m.theme?"Leçon terminée !":"Série terminée !"}</h1><p class="lead">${esc(msg)}</p><div class="stats"><div><b>${L.ok*2}</b><span>XP gagnés</span></div><div><b>${acc} %</b><span>Précision</span></div><div><b>${streakNow()}</b><span>Jours d'affilée</span></div></div></div>`;
   const F=$("#lfoot");F.className="lfoot";F.innerHTML='<div><button class="btn" id="cont">Terminer</button></div>';$("#cont").onclick=closeL}
 function closeL(){L=null;$("#lesson").hidden=true;document.body.style.overflow="";show(tab)}
 $("#lx").onclick=()=>{if(L&&L.state==="done")return closeL();$("#qc").hidden=false};
@@ -1448,7 +1512,11 @@ function viewPath(){const off=[0,48,72,48,0,-48,-72,-48],lk=locked();
     if(n===1)h+='<h2 class="sec">Phase 1 · Voyage (jours 1 à 90)</h2>';if(n===91)h+='<h2 class="sec">Phase 2 · Conversation (jours 91 à 300)</h2>';
     const s=n<st.day?"done":n===st.day?(lk?"wait":"cur"):"lock",typ=d.type==="unit"?"":" "+d.type;
     h+=`<div class="node ${s}${typ}" style="--x:${off[(n-1)%8]}px" ${n===st.day?'id="curnode"':""}><button data-act="day" data-n="${n}" ${s==="lock"||s==="wait"?"disabled":""} aria-label="Jour ${n} : ${esc(d.t)}">${s==="done"?"✓":n}</button><div class="nl"><b>Jour ${n}${s==="wait"?" · à minuit":""}</b><small>${esc(d.t)}</small></div></div>`}
-  h+=`</div><h2 class="sec">Transférer ta progression</h2><div class="soon">Pour passer de la page Claude à l'appli installée (ou à un autre téléphone) : copie ton code ici, puis colle-le dans l'autre version.<div style="margin-top:10px"><button class="btn ghost" data-act="exp">Copier mon code</button></div><div class="row" style="margin-top:8px"><input class="inp" id="impc" placeholder="Colle un code ici" aria-label="Code de progression" autocomplete="off"><button class="btn" data-act="imp" style="width:auto;flex:none">Charger</button></div></div>`;
+  h+=`</div><h2 class="sec">Après le jour 300 : les thèmes</h2>`;
+  if(st.day<=NDAYS)h+=`<div class="soon">Une fois les 300 jours terminés, tu débloques des thèmes pour aller plus loin dans le vocabulaire : ${THEMES.map(T=>esc(T.t)).join(", ")}… D'autres thèmes viendront s'ajouter.</div>`;
+  else h+=`<div class="grid" style="grid-template-columns:minmax(0,1fr)">${THEMES.map(T=>{const done=(st.th||{})[T.id]||0,n=T.lessons.length;
+    return`<div class="card" style="cursor:default"><b>${esc(T.t)}</b><span>${esc(T.d)} · ${Math.min(done,n)}/${n} leçons</span><div class="row" style="flex-wrap:wrap;margin-top:8px">${T.lessons.map((_,i)=>`<button class="btn ${i<done?"ghost":""}" style="width:auto;min-height:44px;padding:0 14px" data-act="theme" data-id="${T.id}" data-i="${i}" ${i>done?"disabled":""}>${i<done?"✓ ":""}Leçon ${i+1}</button>`).join("")}</div></div>`}).join("")}</div>`;
+  h+=`<h2 class="sec">Transférer ta progression</h2><div class="soon">Pour passer de la page Claude à l'appli installée (ou à un autre téléphone) : copie ton code ici, puis colle-le dans l'autre version.<div style="margin-top:10px"><button class="btn ghost" data-act="exp">Copier mon code</button></div><div class="row" style="margin-top:8px"><input class="inp" id="impc" placeholder="Colle un code ici" aria-label="Code de progression" autocomplete="off"><button class="btn" data-act="imp" style="width:auto;flex:none">Charger</button></div></div>`;
   $("#view").innerHTML=h;
   const c=$("#curnode");if(c)setTimeout(()=>c.scrollIntoView({block:"center"}),30)}
 
@@ -1536,6 +1604,7 @@ document.addEventListener("click",e=>{const sp=e.target.closest("[data-say]");if
   if(a==="tab")show(b.dataset.tab);
   else if(a==="day"){const n=+b.dataset.n;if(n===st.day&&locked())return toast("Ce jour se débloque à minuit.");startSession(genDay(n),{day:n,blocks:true})}
   else if(a==="prac")startPrac(b.dataset.k);
+  else if(a==="theme"){const T=THEMES.find(x=>x.id===b.dataset.id),i=+b.dataset.i;if(T)startSession(genTheme(T,i),{theme:T.id,li:i,blocks:true})}
   else if(a==="errs"){if(!st.err.length)return toast("Aucune erreur à revoir : bravo !");startSession(shuffle(st.err).slice(0,15),{})}
   else if(a==="cstart")cstart(b.dataset.m);
   else if(a==="cback"){C=null;viewConv()}
