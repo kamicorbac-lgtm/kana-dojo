@@ -1264,7 +1264,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---- sauvegarde ---- */
 const KEY="kanadojo-v2";
-let st={day:1,avail:"",xp:0,last:"",streak:0,best:0,bestAI:0,pall:false,sound:true};
+let st={day:1,avail:"",xp:0,last:"",streak:0,best:0,bestAI:0,pall:false,sound:true,err:[]};
 try{const old=JSON.parse(localStorage.getItem("kanadojo-v1")||"null");if(old)["xp","last","streak","best"].forEach(k=>{if(old[k]!=null)st[k]=old[k]})}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -1357,8 +1357,10 @@ if(document.fonts)document.fonts.load('400 120px "M PLUS Rounded 1c"',KANA.map(k
 /* ---- moteur de leçon ---- */
 let L=null;
 function startSession(list,meta){if(!list.length){toast(meta.empty||"Pas encore de contenu ici.");return}
-  micOff=false;L={q:list.slice(),total:list.filter(e=>e.kind!=="learn").length,ok:0,wrong:0,meta,retry:new Map(),state:"ask"};$("#qc").hidden=true;$("#lesson").hidden=false;document.body.style.overflow="hidden";next()}
-function next(){if(!L.q.length)return finish();L.cur=L.q.shift();L.state="ask";if(L.cur.kind==="speak"&&(!SRC||micOff))L.cur=Object.assign({},L.cur.fb,{t:"fb"});L.cur.kind==="learn"?renderLearn():renderEx()}
+  micOff=false;L={q:list.slice(),total:list.filter(e=>e.kind!=="learn").length,ok:0,wrong:0,meta,retry:new Map(),fix:[],inFix:false,state:"ask"};$("#qc").hidden=true;$("#lesson").hidden=false;document.body.style.overflow="hidden";next()}
+function next(){if(!L.q.length&&L.fix.length&&!L.inFix){L.inFix=true;const n=L.fix.length;L.q=shuffle(L.fix);L.fix=[];
+    L.q.unshift({kind:"learn",head:"Phase de correction",title:"On reprend tes erreurs",text:"Tu as raté "+n+" exercice"+(n>1?"s":"")+" pendant la leçon. Refais-le"+(n>1?"s":"")+" maintenant : si tu te trompes encore, il revient à la fin (2 fois au maximum)."})}
+  if(!L.q.length)return finish();L.cur=L.q.shift();L.state="ask";if(L.cur.kind==="speak"&&(!SRC||micOff))L.cur=Object.assign({},L.cur.fb,{t:"fb"});L.cur.kind==="learn"?renderLearn():renderEx()}
 function swapFb(){if(L&&L.cur&&L.cur.kind==="speak"){if(L.rec)try{L.rec.abort()}catch(x){}L.cur=Object.assign({},L.cur.fb,{t:"fb"});L.state="ask";renderEx()}}
 const bar=()=>{$("#lbar").style.width=(100*L.ok/Math.max(1,L.total))+"%"};
 const tokGrid=s=>`<div class="lsent say" data-say="${esc(sayS(s))}">${s.j.map((t,i)=>`<div><b class="jp">${esc(t)}</b><span>${esc(s.r[i])}</span><small>« ${esc(frP(s.r[i]))} »</small></div>`).join("")}</div>`;
@@ -1413,10 +1415,12 @@ async function check(){if(!L||L.state!=="ask")return;const e=L.cur,v=L.ui.get();
   F.innerHTML=`<div><p class="fbt">${ok?rnd(["Bravo !","Parfait !","Exact !","Bien joué !"]):"Pas tout à fait"}</p><p class="fbx">${ok?"":"Bonne réponse : "}<b class="jp say" data-say="${esc(e.say||"")}">${esc(e.show)}</b>${extra?"<br>"+esc(extra):""}</p><div class="row">${(e.kind==="draw"||e.kind==="speak")&&!ok?'<button class="btn ghost" id="ovr">En fait, c\'était bon</button>':""}<button class="btn ${ok?"go":"bad"}" id="cont">Continuer</button></div></div>`;
   $("#cont").onclick=cont;const o=$("#ovr");if(o)o.onclick=()=>{L.res=true;cont()}}
 function cont(){if(L.state!=="fb")return;const e=L.cur;
-  if(L.res){L.ok++;st.xp+=2}else{L.wrong++;const n=(L.retry.get(e)||0)+1;L.retry.set(e,n);
-    if(n<=2)L.q.splice(Math.min(L.q.length,3+Math.floor(Math.random()*4)),0,e);else L.total--}
+  if(L.res){L.ok++;st.xp+=2;if(st.err.length)st.err=st.err.filter(x=>x.key!==e.key)}
+  else{L.wrong++;const n=(L.retry.get(e)||0)+1;L.retry.set(e,n);
+    if(n===1&&e.key&&!st.err.some(x=>x.key===e.key)){try{st.err.push(JSON.parse(JSON.stringify(e)));if(st.err.length>60)st.err.shift()}catch(x){}}
+    if(!L.inFix)L.fix.push(e);else if(n<=2)L.q.push(e);else L.total--}
   save();hdr();
-  if(L.meta.blocks&&L.res&&L.ok%10===0&&L.q.length)return pauseScr();
+  if(L.meta.blocks&&!L.inFix&&L.res&&L.ok%10===0&&L.q.length)return pauseScr();
   next()}
 function pauseScr(){L.state="pause";const b=Math.round(L.ok/10);bar();
   $("#lbody").innerHTML=`<div class="end"><div class="stamp">${b}/${NB}</div><h1>Bloc ${b} terminé</h1><p class="lead">Fais une pause si tu veux. La leçon reprend exactement ici.</p></div>`;
@@ -1451,6 +1455,7 @@ function viewPath(){const off=[0,48,72,48,0,-48,-72,-48],lk=locked();
 const PR=[["hira","あ","Hiragana","Reconnaître et dessiner"],["kata","ア","Katakana","Reconnaître et dessiner"],["word","ねこ","Vocabulaire","Sens et écriture des mots"],["sent","です","Phrases","Phrases générées à partir de ce que tu sais"],["part","は","Particules","は, を, に, が, の…"],["kanji","字","Kanji","Sens et lecture"],["listen","聞","Écoute","Comprendre à l'oral"],["speak","話","Oral","Parler au micro"],["mix","ぜんぶ","Grand mélange","Tout à la fois"]];
 const PK={kanji:["kanji"],listen:["listen"],speak:["speak"],hira:["hira","draw"],kata:["kata","draw"],word:["word"],sent:["sent"],part:["part"],mix:[...DAYK]};
 function viewPrac(){let h=`<h1>Entraînement libre</h1><p class="lead">Séries de 15 exercices, sans limite. Les phrases sont générées : jamais deux fois la même série. Par défaut, seulement ce que tu as déjà vu.</p><label class="tog"><input type="checkbox" id="pall" ${st.pall?"checked":""}> Inclure tout le contenu, même pas encore vu</label><div class="grid">`;
+  h+=`<button class="card" data-act="errs" style="grid-column:1/-1;border-color:var(--red)"><div class="big">${st.err.length}</div><b>Mes erreurs</b><span>${st.err.length?"Les exercices que tu as ratés, à refaire. Ils disparaissent de la liste quand tu les réussis.":"Aucune erreur à revoir pour l'instant."}</span></button>`;
   PR.forEach(p=>h+=`<button class="card" data-act="prac" data-k="${p[0]}"><div class="big jp">${p[1]}</div><b>${esc(p[2])}</b><span>${esc(p[3])}</span></button>`);
   $("#view").innerHTML=h+"</div>"}
 function startPrac(k){const day=st.pall?NDAYS+1:st.day;
@@ -1531,6 +1536,7 @@ document.addEventListener("click",e=>{const sp=e.target.closest("[data-say]");if
   if(a==="tab")show(b.dataset.tab);
   else if(a==="day"){const n=+b.dataset.n;if(n===st.day&&locked())return toast("Ce jour se débloque à minuit.");startSession(genDay(n),{day:n,blocks:true})}
   else if(a==="prac")startPrac(b.dataset.k);
+  else if(a==="errs"){if(!st.err.length)return toast("Aucune erreur à revoir : bravo !");startSession(shuffle(st.err).slice(0,15),{})}
   else if(a==="cstart")cstart(b.dataset.m);
   else if(a==="cback"){C=null;viewConv()}
   else if(a==="ctr"){const m=C.msgs[+b.dataset.i];if(m){m.open=true;const s=document.createElement("small");s.textContent="« "+m.fr+" »";b.replaceWith(s)}}
