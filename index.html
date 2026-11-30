@@ -175,6 +175,18 @@ h2.sec{font-size:15px;color:var(--mute);margin:24px 0 8px;text-align:center;font
 .lexl li b{font-size:18px;font-weight:700}.lexl li small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .lexl li.unseen{opacity:.55}.lkj2{font-size:14px;color:var(--mute)}
 #lexq{margin:6px 0 10px}
+.hud{position:sticky;top:58px;z-index:3;background:var(--bg);padding:6px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}
+.combo{background:var(--card);border-radius:12px;padding:6px 10px}
+.combo b{font-size:28px;font-weight:800;color:var(--red);line-height:1}.combo span{font-weight:800;color:var(--mute);font-size:13px}
+.combo small,.boss small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.gb{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0}.gb i{display:block;height:100%;background:#e9a100;transition:width .3s}
+.boss{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:12px;padding:6px 8px}
+.boss svg{width:46px;height:46px;flex:none}.boss b{font-size:16px}
+.hp{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:3px 0}.hp i{display:block;height:100%;background:var(--red);transition:width .35s}
+.flash{text-align:center;font-weight:800;color:#c98a00;margin:4px 0 8px}
+.rank{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.rank>b{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px;flex:none;text-align:center;line-height:1.1}
+.rank small{display:block;color:var(--mute);font-size:13px}
 .chip.tg{border:0;cursor:pointer;color:var(--mute)}
 .chip.tg[aria-pressed=true]{color:var(--ink)}
 </style>
@@ -1614,7 +1626,8 @@ function show(t){tab=t;document.querySelectorAll("nav.tabs button").forEach(b=>b
   ({path:viewPath,prac:viewPrac,conv:viewConv,abc:viewAbc})[t]();hdr();if(t!=="path")window.scrollTo(0,0)}
 
 function viewPath(){const off=[0,48,72,48,0,-48,-72,-48],lk=locked();
-  let h=`<h1>Ton parcours</h1><p class="lead">300 jours d'environ 1 h (60 exercices en 6 blocs) : 3 mois pour te débrouiller en voyage, puis la conversation. Un nouveau jour se débloque chaque nuit à minuit. Tu peux refaire les jours déjà faits autant que tu veux.</p>`;
+  const rk=rankOf(st.xp);
+  let h=`<div class="rank"><b class="jp">${rk.cur[1]}</b><div><b>Rang : ${rk.cur[2]} · ${st.xp} XP</b><small>${rk.next?"Prochain rang : "+rk.next[2]+" à "+rk.next[0]+" XP":"Rang maximum atteint"}</small></div></div><h1>Ton parcours</h1><p class="lead">300 jours d'environ 1 h (60 exercices en 6 blocs) : 3 mois pour te débrouiller en voyage, puis la conversation. Un nouveau jour se débloque chaque nuit à minuit. Tu peux refaire les jours déjà faits autant que tu veux.</p>`;
   if(lk&&st.day<=NDAYS)h+=`<div class="soon" style="margin-bottom:8px"><b style="color:var(--ink)">Jour ${st.day} disponible à minuit</b> (dans ${untilMidnight()}). En attendant : l'onglet Exercices, Dialogue ou Alphabet.</div>`;
   h+='<div class="path">';
   for(let n=1;n<=NDAYS;n++){const d=dayInfo(n);
@@ -1644,30 +1657,46 @@ let C=null;
 const tierOf=t=>t<3?1:t<6?2:t<9?3:4;
 function viewConv(){if(C&&C.live!==undefined)return renderChat();
   const lvl=Math.max(1,st.day-1);
-  $("#view").innerHTML=`<h1>Dialogue</h1><p class="lead">Tu discutes par messages avec un(e) ami(e) japonais(e), en rōmaji des deux côtés, avec ton clavier. Plus tu tiens la conversation, plus c'est dur et plus ça rapporte. Une réponse fausse, et c'est fini.</p>
+  const rk=rankOf(st.xp);
+  $("#view").innerHTML=`<div class="rank"><b class="jp">${rk.cur[1]}</b><div><b>Rang : ${rk.cur[2]}</b><small>${rk.next?"Prochain rang : "+rk.next[2]+" à "+rk.next[0]+" XP":"Rang maximum atteint"} · combo record x${Math.max(st.cb||0,st.cbAI||0)} · boss max en une partie : ${st.bossMax||0}</small></div></div><h1>Dialogue</h1><p class="lead">Tu discutes par messages avec un(e) ami(e) japonais(e), en rōmaji des deux côtés, avec ton clavier. Chaque bonne réponse fait monter ton combo et frappe le boss : plus le combo est long, plus tes coups font mal. Bats un boss pour gagner des XP bonus, et un plus fort arrive. Une réponse fausse, et la partie s'arrête : essaie de battre ton record !</p>
   <ol class="rules"><li>Messages 1 à 3 : traduction affichée, 1 point</li><li>Messages 4 à 6 : traduction sur demande, 2 points</li><li>Messages 7 à 9 : traduction sur demande, 3 points</li><li>Ensuite : sans traduction, 4 points</li></ol>
   <div class="grid" style="grid-template-columns:minmax(0,1fr)">
   ${AIS?`<button class="card" data-act="cstart" data-m="ai"><b>Discussion libre avec l'IA</b><span>Yuki répond vraiment à ce que tu écris et corrige tes fautes. Adapté à ton niveau (jour ${lvl}). Record : ${st.bestAI} pts.</span></button>`:`<div class="card" style="cursor:default"><b>Discussion libre avec l'IA</b><span>Pas disponible dans cette version. Elle marche sur la page Claude, ouverte dans un navigateur.</span></div>`}
   <button class="card" data-act="cstart" data-m="off"><b>Discussion rapide (hors ligne)</b><span>Questions générées à partir de ce que tu as appris, réponses vérifiées automatiquement de façon souple. Record : ${st.best} pts.</span></button></div>`}
-function cstart(m){C={mode:m,live:true,turn:0,score:0,msgs:[],busy:false};if(m==="off")offAsk();else aiTurn(null)}
+/* ---- côté jeu : combo, boss, rangs ---- */
+const BOSSES=[["赤鬼","Aka-oni","#d8343a"],["河童","Kappa","#2f9e6a"],["天狗","Tengu","#b3352c"],["雪女","Yuki-onna","#5b8fd6"],["九尾","Kyūbi","#e08a1e"],["龍","Ryū le dragon","#6b4fc8"]];
+const RANKS=[[0,"見習い","Apprenti"],[150,"足軽","Ashigaru"],[500,"侍","Samouraï"],[1200,"忍者","Ninja"],[2500,"浪人","Rōnin"],[5000,"師範","Maître"],[10000,"将軍","Shōgun"]];
+const rankOf=x=>{let i=0;RANKS.forEach((r,k)=>{if(x>=r[0])i=k});return{cur:RANKS[i],next:RANKS[i+1]}};
+const bossMax=l=>4+3*l;
+function newBoss(l){return{lvl:l,hp:bossMax(l),max:bossMax(l)}}
+function bossSvg(l,ratio){const b=BOSSES[(l-1)%BOSSES.length],c=b[2],hurt=ratio<.35;
+  return`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 14 7 3l11 7M37 14l4-11-11 7" fill="#f2e6c9"/><circle cx="24" cy="27" r="17" fill="${c}"/><path d="M14 22l7 3M34 22l-7 3" stroke="#1a1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="28" r="2.6" fill="#fff"/><circle cx="30" cy="28" r="2.6" fill="#fff"/>${hurt?'<path d="M17 37q7-5 14 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>':'<path d="M16 35h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M19 35v3M24 35v3M29 35v3" stroke="#fff" stroke-width="2"/>'}</svg>`}
+const nextTierAt=t=>t<3?3:t<6?6:t<9?9:Math.ceil((t+1)/5)*5;
+function cstart(m){C={mode:m,live:true,turn:0,score:0,msgs:[],busy:false,boss:newBoss(1),kos:0,flash:""};if(m==="off")offAsk();else aiTurn(null)}
 function addFriend(text,fr){C.msgs.push({who:"f",text,fr,tier:tierOf(C.turn)})}
 function offAsk(react){const q=nextQ(Math.max(1,st.day-1)||1,C.q&&C.q.src);C.q=q;const pre=react?rnd(REACT):null;
   addFriend((pre?pre[0]+" ":"")+q.q,(pre?pre[1]+" ":"")+q.f);renderChat()}
-function renderChat(){const tier=tierOf(C.turn);
-  let h=`<div class="score"><span>Message ${C.turn+1}</span><span>${C.score} pts</span><span>Palier ${tier} : +${tier} pt${tier>1?"s":""}</span></div><div class="chat" id="chat">`;
+function renderChat(){const tier=tierOf(C.turn),rec=C.mode==="ai"?(st.cbAI||0):(st.cb||0),B=C.boss,bi=BOSSES[(B.lvl-1)%BOSSES.length];
+  const prev=C.turn<3?0:C.turn<6?3:C.turn<9?6:Math.floor(C.turn/5)*5,nx=nextTierAt(C.turn),gp=Math.min(100,100*(C.turn-prev)/Math.max(1,nx-prev));
+  let h=`<div class="hud"><div class="combo"><div><b>x${C.turn}</b> <span>combo</span></div><div class="gb" aria-label="Jauge de combo"><i style="width:${gp}%"></i></div><small>${C.turn>rec&&C.turn>0?"Nouveau record !":"Record x"+rec} · +${tier} pt${tier>1?"s":""} par réponse</small></div>
+  <div class="boss">${bossSvg(B.lvl,B.hp/B.max)}<div style="flex:1;min-width:0"><b class="jp">${esc(bi[0])}</b> <small>${esc(bi[1])} · niv. ${B.lvl}</small><div class="hp" aria-label="Vie du boss"><i style="width:${100*Math.max(0,B.hp)/B.max}%"></i></div><small>${Math.max(0,B.hp)} / ${B.max} PV · ${C.score} pts</small></div></div></div>
+  ${C.flash?`<p class="flash">${esc(C.flash)}</p>`:""}<div class="chat" id="chat">`;C.flash="";
   C.msgs.forEach((m,i)=>{if(m.who==="f"){const showFr=m.tier<=2||m.open;h+=`<div class="bub npc">${esc(m.text)}${showFr?`<small>« ${esc(m.fr)} »</small>`:m.tier<4&&m.fr?`<button class="tr" data-act="ctr" data-i="${i}">Traduire</button>`:""}</div>`}
     else h+=`<div class="bub me">${esc(m.text)}</div>${m.note?`<div class="note">${esc(m.note)}</div>`:""}`});
   if(C.busy)h+='<div class="bub npc typing">Yuki écrit…</div>';
   h+="</div>";
   if(C.live)h+=`<div class="sendrow"><input class="inp" id="cin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Réponds en rōmaji…" aria-label="Ton message en rōmaji" ${C.busy?"disabled":""}><button class="btn go" id="csend" ${C.busy?"disabled":""}>Envoyer</button></div>${C.mode==="off"&&tier===1&&C.q?`<p class="hint">Exemple de réponse : ${esc(C.q.ex)}</p>`:""}`;
-  else h+=`<div class="lfoot ko" style="border-radius:16px;margin-top:8px"><div><p class="fbt">Conversation terminée</p><p class="fbx">${esc(C.end||"")}<br>Score : <b>${C.score} points</b> en ${C.turn} messages. Record : ${C.mode==="ai"?st.bestAI:st.best}.</p><div class="row"><button class="btn ghost" data-act="cback">Retour</button><button class="btn" data-act="cstart" data-m="${C.mode}">Rejouer</button></div></div></div>`;
+  else h+=`<div class="lfoot ko" style="border-radius:16px;margin-top:8px"><div><p class="fbt">Conversation terminée</p><p class="fbx">${esc(C.end||"")}<br>Combo final : <b>x${C.turn}</b> (record x${C.mode==="ai"?(st.cbAI||0):(st.cb||0)}) · <b>${C.score} points</b> · boss vaincus : <b>${C.kos}</b>.</p><div class="row"><button class="btn ghost" data-act="cback">Retour</button><button class="btn" data-act="cstart" data-m="${C.mode}">Rejouer</button></div></div></div>`;
   $("#view").innerHTML=h;const ch=$("#chat");if(ch&&ch.lastElementChild)ch.lastElementChild.scrollIntoView({block:"nearest"});
   const i=$("#cin");if(i){i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();csend()}};$("#csend").onclick=csend;if(!C.busy)setTimeout(()=>i.focus(),50)}}
-function endChat(msg){C.live=false;C.end=msg;if(C.mode==="ai")st.bestAI=Math.max(st.bestAI,C.score);else st.best=Math.max(st.best,C.score);bump();save();hdr();tone(false);renderChat()}
-function gain(){const t=tierOf(C.turn);C.turn++;C.score+=t;st.xp+=t;save();hdr();tone(true)}
+function endChat(msg){C.live=false;C.end=msg;if(C.mode==="ai"){st.bestAI=Math.max(st.bestAI,C.score);st.cbAI=Math.max(st.cbAI||0,C.turn)}else{st.best=Math.max(st.best,C.score);st.cb=Math.max(st.cb||0,C.turn)}st.bossMax=Math.max(st.bossMax||0,C.kos);bump();save();hdr();tone(false);renderChat()}
+function gain(){const t=tierOf(C.turn);C.turn++;C.score+=t;st.xp+=t;C.boss.hp-=t;
+  if(C.boss.hp<=0){const bonus=5*C.boss.lvl,bn=BOSSES[(C.boss.lvl-1)%BOSSES.length];C.kos++;st.xp+=bonus;C.flash=bn[1]+" vaincu ! +"+bonus+" XP — un boss plus fort arrive.";C.boss=newBoss(C.boss.lvl+1)}
+  else if(C.turn===nextTierAt(C.turn-1)&&C.turn<=9)C.flash="Combo x"+C.turn+" : palier "+tierOf(C.turn)+", chaque réponse rapporte plus !";
+  save();hdr();tone(true)}
 function csend(){if(!C||!C.live||C.busy)return;const v=($("#cin").value||"").trim();if(!v)return;
   C.msgs.push({who:"m",text:v});
-  if(C.mode==="off"){if(checkA(C.q,v,Math.max(1,st.day-1))){gain();offAsk(true)}else endChat("Exemple de réponse attendue : "+C.q.ex)}
+  if(C.mode==="off"){if(norm(v).length>norm(C.q.ex).length*2.5+15)return endChat("Réponse trop longue : réponds simplement à la question. Exemple : "+C.q.ex);if(checkA(C.q,v,Math.max(1,st.day-1))){gain();offAsk(true)}else endChat("Exemple de réponse attendue : "+C.q.ex)}
   else aiTurn(v)}
 function aiPrompt(userMsg){const day=Math.max(1,st.day-1),known=UNITS.filter(U=>U.d<=day).map(U=>U.t).slice(-30).join(" ; ")||"salutations de base";
   const hist=C.msgs.slice(-14).map(m=>(m.who==="f"?"Yuki : ":"Apprenant : ")+m.text).join("\n");
