@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kana Dojo</title>
+<title>Apprendre le japonais avec Corbac</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#e23b3b">
 <link rel="icon" href="icon-192.png">
@@ -187,14 +187,14 @@ h2.sec{font-size:15px;color:var(--mute);margin:24px 0 8px;text-align:center;font
 .rank{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .rank>b{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px;flex:none;text-align:center;line-height:1.1}
 .rank small{display:block;color:var(--mute);font-size:13px}
-.logo{white-space:nowrap}
+.logo{white-space:nowrap;overflow:hidden}.logo span{overflow:hidden;text-overflow:ellipsis}.logo small{font-size:.7em;font-weight:700;color:var(--mute)}
 @media(max-width:390px){.logo{font-size:17px;gap:6px}.logo i{width:20px;height:20px}.chip{padding:5px 8px;font-size:13px}header.top{gap:6px}}
 .chip.tg{border:0;cursor:pointer;color:var(--mute)}
 .chip.tg[aria-pressed=true]{color:var(--ink)}
 </style>
 </head>
 <body>
-<header class="top"><div class="logo"><i></i>Kana Dojo</div>
+<header class="top"><div class="logo"><i></i><span>Corbac <small>· japonais</small></span></div>
 <div class="chip" title="Jours d'affilée"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c1 3 4.5 4.5 4.5 8.2a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.4 2.2-4.3 0 1.6.6 2.6 1.6 2.6C7 5.2 7 3 8 1z" fill="#f26b1d"/></svg><span id="sk">0 j</span></div>
 <button class="chip tg" id="snd" aria-label="Sons" title="Sons"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><div class="chip" title="Points d'expérience"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 1 3 9h4.2L6.5 15 13 7H8.8z" fill="#e9a100"/></svg><span id="xp">0 XP</span></div></header>
 <main id="view"></main>
